@@ -26,7 +26,8 @@ export const sections = {
   gallery: {
     title: "Gallery",
     group: "Profile",
-    pending: "Owner photography and media are pending.",
+    pending:
+      "The full gallery and additional owner-approved photographs are planned.",
   },
   philosophy: { title: "Philosophy", group: "Ideas" },
   impact: { title: "Impact", group: "Ideas" },

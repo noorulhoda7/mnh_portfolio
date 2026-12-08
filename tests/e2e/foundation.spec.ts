@@ -90,8 +90,9 @@ test("keyboard navigation and mobile layout work", async ({ page }) => {
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
-  const menu = page.getByText("Menu", { exact: true });
+  const menu = page.locator(".navigation-disclosure summary");
   await menu.focus();
+  await expect(menu).toBeFocused();
   await page.keyboard.press("Enter");
   const nav = page.getByRole("navigation", { name: "Primary mobile" });
   await expect(nav).toBeVisible();
@@ -99,7 +100,7 @@ test("keyboard navigation and mobile layout work", async ({ page }) => {
   await expect(menu).toBeFocused();
   await expect(nav).toBeHidden();
   await page.keyboard.press("Enter");
-  await nav.getByRole("link", { name: "Projects" }).click();
+  await nav.getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   for (const path of [
     "/",

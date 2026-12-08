@@ -17,4 +17,4 @@ The typed owner and project fixtures are under `src/content` and `src/features/p
 
 Use `public/images/` for portraits, travel, friendship, academic, certificate and project imagery, with a subfolder per use. Use `public/documents/` for the approved public résumé and `public/brand/` for company marks. Name assets descriptively and record alt text, rights and intended use. Add only assets cleared for public hosting. The gallery uses a neutral geometric placeholder.
 
-Skills, journal posts, recruiter material, availability and achievements await owner-supplied details. The platform reports no invented outcomes, testimonials or usage metrics.
+The homepage groups Phase 2 skills into professional experience, development tools and academic foundations. Full skills details, journal posts, the résumé, availability and achievements await owner material. The recruiter route offers a direct email and project inventory. See [Media asset requirements](MEDIA_ASSET_REQUIREMENTS.md) for local portrait sources and missing media.

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/primitives";
 import { sections, type Section } from "@/config/routes";
 import { pageMetadata } from "@/config/metadata";
-import { owner, story } from "@/content/owner";
+import { contactLinks, emailHref, owner, story } from "@/content/owner";
 
 export const dynamicParams = false;
 type Props = { params: Promise<{ section: string }> };
@@ -37,17 +37,11 @@ export async function generateMetadata({ params }: Props) {
 function ContactLinks() {
   return (
     <ul className="text-list">
-      <li>
-        <TextLink href={"mailto:" + owner.email}>{owner.email}</TextLink>
-      </li>
-      <li>
-        <TextLink href={"https://wa.me/" + owner.whatsapp.replace(/\D/g, "")}>
-          WhatsApp {owner.whatsapp}
-        </TextLink>
-      </li>
-      {Object.entries(owner.links).map(([label, url]) => (
+      {contactLinks.map(({ label, href, detail }) => (
         <li key={label}>
-          <TextLink href={url}>{label}</TextLink>
+          <TextLink href={href}>
+            {detail ? label + " " + detail : label}
+          </TextLink>
         </li>
       ))}
     </ul>
@@ -62,6 +56,13 @@ function SectionContent({ section }: { section: Section }) {
         <EmptyState title="Planned section">{info.pending}</EmptyState>
         {section === "gallery" && (
           <ImageFrame label="Owner photographs pending" />
+        )}
+        {section === "recruiter" && (
+          <p>
+            For engineering opportunities,{" "}
+            <TextLink href={emailHref}>email {owner.name}</TextLink> or{" "}
+            <Link href="/projects">browse the project inventory</Link>.
+          </p>
         )}
       </>
     );

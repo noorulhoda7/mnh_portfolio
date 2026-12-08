@@ -1,11 +1,20 @@
 import type { NextConfig } from "next";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { portraits, portraitUrl, type PortraitKind } from "./src/features/home/media";
+import {
+  portraits,
+  portraitUrl,
+  type PortraitKind,
+} from "./src/features/home/media";
 
 function hasPortrait(kind: PortraitKind) {
-  return String(portraits[kind].widths.every((width) =>
-    existsSync(resolve(process.cwd(), "public", "." + portraitUrl(kind, width)))));
+  return String(
+    portraits[kind].widths.every((width) =>
+      existsSync(
+        resolve(process.cwd(), "public", "." + portraitUrl(kind, width)),
+      ),
+    ),
+  );
 }
 
 const config: NextConfig = {

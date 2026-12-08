@@ -1,6 +1,7 @@
 export const owner = {
   name: "Mohammad Noorul Hoda",
-  identity: "Engineer, entrepreneur, independent thinker, problem solver and lifelong learner",
+  identity:
+    "Engineer, entrepreneur, independent thinker, problem solver and lifelong learner",
   hometown: "Saharsa, Bihar, India",
   education: {
     degree: "B.Tech in Computer Science and Engineering (Data Science)",
@@ -21,7 +22,8 @@ export const owner = {
 } as const;
 
 export const emailHref = "mailto:" + owner.email;
-export const whatsappHref = "https://wa.me/" + owner.whatsapp.replace(/\D/g, "");
+export const whatsappHref =
+  "https://wa.me/" + owner.whatsapp.replace(/\D/g, "");
 
 export const contactLinks = [
   { label: "Email", detail: owner.email, href: emailHref },

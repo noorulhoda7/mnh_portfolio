@@ -1,4 +1,7 @@
-type Project = {
+import { projectMedia, type ProjectMedia } from "./media";
+import { research, type ProjectResearch } from "./research";
+
+type ProjectIdentity = {
   slug: string;
   title: string;
   role: string;
@@ -7,7 +10,7 @@ type Project = {
   url?: `https://${string}`;
 };
 
-export const projects: readonly Project[] = [
+const identities: readonly ProjectIdentity[] = [
   {
     slug: "petbasket",
     title: "PetBasket",
@@ -77,3 +80,14 @@ export const projects: readonly Project[] = [
     status: "Academic project",
   },
 ];
+
+type Project = ProjectIdentity & {
+  research?: ProjectResearch;
+  media?: ProjectMedia;
+};
+
+export const projects: readonly Project[] = identities.map((identity) => ({
+  ...identity,
+  research: research[identity.slug],
+  media: projectMedia[identity.slug],
+}));

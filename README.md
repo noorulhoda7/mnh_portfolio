@@ -1,6 +1,6 @@
 # MNH — Beyond Conventional
 
-Phase 1 of Mohammad Noorul Hoda’s personal digital headquarters. The repository contains the public shell, confirmed owner and project content, design primitives, a local PostgreSQL schema and a Cloudflare Worker build configuration.
+Mohammad Noorul Hoda’s personal digital headquarters. The repository contains the editorial homepage, public navigation, confirmed owner and project content, design primitives, a local PostgreSQL schema and a Cloudflare Worker build configuration.
 
 ## Run locally
 
@@ -42,3 +42,8 @@ Playwright starts the previously built production application on port 3210. Work
 - [Content inventory](docs/CONTENT_INVENTORY.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [Phase 1 report](docs/PHASE_1_REPORT.md)
+- [Phase 2 report](docs/PHASE_2_REPORT.md)
+- [Homepage design](docs/HOMEPAGE_DESIGN.md)
+- [Media asset requirements](docs/MEDIA_ASSET_REQUIREMENTS.md)
+- [Project website research](docs/PROJECT_RESEARCH.md)
+- [Project screenshot inventory](docs/PROJECT_MEDIA_INVENTORY.md)

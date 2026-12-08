@@ -1,6 +1,6 @@
 # Design system
 
-The theme pairs editorial typography with precise rules, technical labels and a geometric brand panel. The interim identity page uses text and CSS geometry. Owner photography is pending.
+The theme pairs editorial typography with precise rules, technical labels and restrained geometry. The homepage uses local owner portraits, a custom MNH mark and an Obsidian or Porcelain editorial canvas. See [Homepage design](HOMEPAGE_DESIGN.md) for the Phase 2 composition.
 
 ## Tokens
 

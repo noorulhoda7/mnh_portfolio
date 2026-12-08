@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "capture:projects": "node scripts/capture-project-screenshots.mjs",
     "db:validate": "prisma validate",
     "db:generate": "prisma generate",
     "worker:build": "opennextjs-cloudflare build",

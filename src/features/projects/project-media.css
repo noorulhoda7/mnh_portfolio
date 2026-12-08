@@ -1,0 +1,120 @@
+.project-cover {
+  min-width: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 0.55rem;
+  min-height: clamp(8rem, 16vw, 12rem);
+  padding: clamp(0.9rem, 2.4vw, 2rem);
+  background: #142848;
+  color: #f2f6ff;
+  border-inline-start: 0.26rem solid #91b1ff;
+}
+.project-cover[data-project="petbasket"] {
+  background: #dbe6df;
+  color: #182f25;
+  border-inline-start-color: #557b65;
+}
+.project-cover[data-project="vekrion-technology"] {
+  background: #e8dcca;
+  color: #3f2a14;
+  border-inline-start-color: #9e7046;
+}
+.project-cover[data-project="sajdah"] {
+  background: #182d2c;
+  color: #e5f4e9;
+  border-inline-start-color: #abd2be;
+}
+.project-cover[data-project="angel-home-salon"] {
+  background: #ede1ea;
+  color: #422640;
+  border-inline-start-color: #956b91;
+}
+.project-cover span {
+  font: 0.69rem/1.55 var(--technical);
+}
+.project-cover strong {
+  font: 650 clamp(1.7rem, 3.9vw, 3.9rem)/1 var(--heading);
+  letter-spacing: -0.08em;
+}
+.project-cover.project-cover-media {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: clamp(0.8rem, 2.3vw, 2rem);
+}
+.capture-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+.capture-browser {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #ffffff57;
+  border-radius: 0.45rem;
+  background: #101827;
+  box-shadow: 0 0.6rem 1.2rem #090c1233;
+}
+.capture-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.24rem;
+  height: 1.1rem;
+  padding-inline: 0.5rem;
+}
+.capture-toolbar i {
+  width: 0.25rem;
+  height: 0.25rem;
+  background: #b3bed1;
+  border-radius: 50%;
+}
+.capture-browser img,
+.capture-phone img,
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.capture-phone {
+  overflow: hidden;
+  width: min(47%, 9rem);
+  border: 0.24rem solid #101827;
+  border-radius: 0.65rem;
+  background: #101827;
+  box-shadow: 0 0.6rem 1.2rem #090c1244;
+}
+[data-composition="paired"] .capture-browser {
+  width: 87%;
+  justify-self: start;
+}
+[data-composition="paired"] .capture-phone {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  width: 27%;
+  max-height: 100%;
+}
+[data-composition="phone"] .capture-stage {
+  background: repeating-linear-gradient(90deg, transparent 0 2rem, #a5c8b426 2rem calc(2rem + 1px));
+}
+[data-composition="phone"] .capture-phone {
+  width: min(43%, 8.5rem);
+}
+.project-cover-media figcaption {
+  margin-top: 0.85rem;
+  font: 0.7rem/1.45 var(--technical);
+}
+.project-preview {
+  margin-block: var(--space-4);
+  width: min(100%, 38rem);
+}
+.project-preview img { border: 1px solid var(--line); }
+.project-preview figcaption { margin-top: 0.45rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .capture-browser, .capture-phone { transition: transform var(--duration) var(--ease); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-cover-media:hover .capture-browser,
+  .project-cover-media:hover .capture-phone { transform: translateY(-2px); }
+}

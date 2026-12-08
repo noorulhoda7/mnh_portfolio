@@ -2,7 +2,7 @@ export const portraits = {
   professional: {
     width: 1127,
     height: 1395,
-    widths: [480, 768, 1120],
+    widths: [360, 480, 640, 768, 1120],
     alt: "Mohammad Noorul Hoda in a navy suit outdoors",
   },
   casual: {
