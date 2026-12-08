@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model AdminUser {
+  id          String     @id @default(uuid()) @db.Uuid
+  email       String     @unique
+  disabledAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  accounts    Account[]
+  sessions    Session[]
+  auditEvents AuditLog[]
+}
+
+model Account {
+  id              String    @id @default(uuid()) @db.Uuid
+  adminId         String    @db.Uuid
+  provider        String
+  providerSubject String
+  createdAt       DateTime  @default(now())
+  admin           AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([adminId])
+}
+
+model Session {
+  id          String    @id @default(uuid()) @db.Uuid
+  adminId     String    @db.Uuid
+  tokenDigest String    @unique
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+  admin       AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model Profile {
+  id          String       @id @default(uuid()) @db.Uuid
+  key         String       @unique
+  name        String
+  hometown    String
+  summary     String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  socialLinks SocialLink[]
+  education   Education[]
+  experience  Experience[]
+}
+
+model SocialLink {
+  id        String  @id @default(uuid()) @db.Uuid
+  profileId String  @db.Uuid
+  label     String
+  url       String
+  position  Int     @default(0)
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, label])
+  @@index([profileId, position])
+}
+
+model Education {
+  id          String   @id @default(uuid()) @db.Uuid
+  profileId   String   @db.Uuid
+  institution String
+  degree      String
+  startedYear Int
+  endedYear   Int?
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  profile     Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, position])
+}
+
+model Experience {
+  id           String    @id @default(uuid()) @db.Uuid
+  profileId    String    @db.Uuid
+  organization String
+  role         String
+  description  String?
+  startedAt    DateTime?
+  endedAt      DateTime?
+  position     Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  profile      Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, position])
+}
+
+model Project {
+  id          String            @id @default(uuid()) @db.Uuid
+  slug        String            @unique
+  status      PublishStatus     @default(DRAFT)
+  draft       ProjectRevision?  @relation("ProjectDraft", fields: [draftId, id], references: [id, projectId], onDelete: NoAction, onUpdate: NoAction)
+  draftId     String?           @db.Uuid
+  published   ProjectRevision?  @relation("ProjectPublished", fields: [publishedId, id], references: [id, projectId], onDelete: NoAction, onUpdate: NoAction)
+  publishedId String?           @db.Uuid
+  publishedAt DateTime?
+  position    Int               @default(0)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  revisions   ProjectRevision[] @relation("ProjectHistory")
+
+  @@unique([draftId, id])
+  @@unique([publishedId, id])
+  @@index([status, position])
+}
+
+model ProjectRevision {
+  id             String              @id @default(uuid()) @db.Uuid
+  projectId      String              @db.Uuid
+  title          String
+  role           String
+  summary        String?
+  externalUrl    String?
+  lifecycle      String
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime            @default(now())
+  project        Project             @relation("ProjectHistory", fields: [projectId], references: [id], onDelete: Cascade)
+  draftOf        Project?            @relation("ProjectDraft")
+  publishedFor   Project?            @relation("ProjectPublished")
+  technologies   ProjectTechnology[]
+  media          ProjectMedia[]
+
+  @@unique([id, projectId])
+  @@index([projectId, createdAt])
+}
+
+model Technology {
+  id       String              @id @default(uuid()) @db.Uuid
+  name     String              @unique
+  projects ProjectTechnology[]
+}
+
+model ProjectTechnology {
+  revisionId   String          @db.Uuid
+  technologyId String          @db.Uuid
+  position     Int             @default(0)
+  revision     ProjectRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  technology   Technology      @relation(fields: [technologyId], references: [id], onDelete: Restrict)
+
+  @@id([revisionId, technologyId])
+  @@index([technologyId])
+  @@index([revisionId, position])
+}
+
+model MediaAsset {
+  id          String         @id @default(uuid()) @db.Uuid
+  provider    String
+  assetKey    String
+  mimeType    String
+  width       Int?
+  height      Int?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  projectUses ProjectMedia[]
+
+  @@unique([provider, assetKey])
+}
+
+model ProjectMedia {
+  revisionId String          @db.Uuid
+  mediaId    String          @db.Uuid
+  altText    String
+  position   Int             @default(0)
+  revision   ProjectRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  media      MediaAsset      @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([revisionId, mediaId])
+  @@index([mediaId])
+  @@index([revisionId, position])
+}
+
+model AuditLog {
+  id         String     @id @default(uuid()) @db.Uuid
+  adminId    String?    @db.Uuid
+  action     String
+  entityType String
+  entityId   String
+  createdAt  DateTime   @default(now())
+  admin      AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([adminId, createdAt])
+  @@index([entityType, entityId, createdAt])
+}

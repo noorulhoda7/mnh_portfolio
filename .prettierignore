@@ -1,0 +1,9 @@
+node_modules
+.next
+.open-next
+.wrangler
+playwright-report
+test-results
+package-lock.json
+src/generated
+next-env.d.ts
