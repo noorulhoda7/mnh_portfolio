@@ -14,4 +14,8 @@
 
 The reserved journal detail route sits outside the public loading boundary so unpublished entries return HTTP 404 before any response streaming. It inherits the same root shell.
 
+Phase 3 uses dedicated static routes in `app/(identity)`. The navigation and sitemap registry includes these pages, while the generic section route skips them. Personal facts and editorial passages live in `src/content/personal.ts`, and native anchor links keep the journey readable before its chapter indicator hydrates.
+
+Phase 4 groups the project and professional pages under `app/(professional)`. Case studies use static slug parameters and the project index renders browser-native filters and disclosures. Professional content and résumé approval live in `src/content/professional.ts`. Review questions remain in the case-study and professional inventories.
+
 Future domains should isolate public reads from privileged writes, publish immutable public projections and keep external systems behind feature interfaces. Projects, recruiter, journey, networking, lab and card can grow independently. Booking, newsletters, feedback, GitHub activity and analytics receive distinct integration boundaries. Locale routing, command palette, PWA, availability and AI each require their own acceptance criteria and privacy review.

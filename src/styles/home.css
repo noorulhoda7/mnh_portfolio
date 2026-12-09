@@ -243,7 +243,45 @@
   padding-block: clamp(1.1rem, 3vw, 2.5rem);
   border-bottom: 1px solid var(--line);
 }
-.work-status { font: 0.69rem/1.55 var(--technical); }
+.project-cover {
+  min-width: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 0.55rem;
+  min-height: clamp(8rem, 16vw, 12rem);
+  padding: clamp(0.9rem, 2.4vw, 2rem);
+  background: #142848;
+  color: #f2f6ff;
+  border-inline-start: 0.26rem solid #91b1ff;
+}
+.project-cover[data-project="petbasket"] {
+  background: #dbe6df;
+  color: #182f25;
+  border-inline-start-color: #557b65;
+}
+.project-cover[data-project="vekrion-technology"] {
+  background: #e8dcca;
+  color: #3f2a14;
+  border-inline-start-color: #9e7046;
+}
+.project-cover[data-project="sajdah"] {
+  background: #182d2c;
+  color: #e5f4e9;
+  border-inline-start-color: #abd2be;
+}
+.project-cover[data-project="angel-home-salon"] {
+  background: #ede1ea;
+  color: #422640;
+  border-inline-start-color: #956b91;
+}
+.project-cover span,
+.work-status {
+  font: 0.69rem/1.55 var(--technical);
+}
+.project-cover strong {
+  font: 650 clamp(1.7rem, 3.9vw, 3.9rem)/1 var(--heading);
+  letter-spacing: -0.08em;
+}
 .work-details {
   min-width: 0;
   color: var(--muted);

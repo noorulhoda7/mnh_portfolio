@@ -14,7 +14,6 @@ The displayed files are local solo portraits. The compressed variants retain the
 
 - `mountain-travel.jpg` or an approved solo travel photo for the detailed personal journey.
 - `friends-mountain.jpg` and `friends-cafe.jpg` only after confirming permission from recognizable people. Group photos do not appear on the homepage.
-- Approved screenshots for JanVritt, PetBasket, Vekrion Technology, Sajdah and Angel Home Salon. The homepage uses typographic project covers.
 - Approved public résumé and verified supporting imagery for future recruiter and case-study work.
 
 Use descriptive filenames and record the photograph’s intended placement, alt text, rights and subject permission. For replacement portraits, use a vertical source at least 1120 px wide when available, and leave room above and around the face for crop variants. Review all source files in the web-accessible public directory when approving the eventual deployment. The original files were preserved as supplied.

@@ -1,18 +1,11 @@
 export const sections = {
-  about: { title: "About", group: "Profile" },
-  journey: { title: "Roots to Horizons", group: "Profile" },
-  experience: { title: "Experience", group: "Profile" },
-  skills: {
-    title: "Skills",
-    group: "Profile",
-    pending: "The verified skills inventory is pending owner review.",
-  },
-  ventures: { title: "Ventures", group: "Work" },
-  recruiter: {
-    title: "Recruiter",
-    group: "Work",
-    pending: "Recruiter Mode and the downloadable résumé are planned.",
-  },
+  about: { title: "About", group: "Profile", identity: true },
+  journey: { title: "Roots to Horizons", group: "Profile", identity: true },
+  interests: { title: "Beyond the Work", group: "Profile", identity: true },
+  experience: { title: "Experience", group: "Profile", professional: true },
+  skills: { title: "Skills", group: "Profile", professional: true },
+  ventures: { title: "Ventures", group: "Work", professional: true },
+  recruiter: { title: "Recruiter", group: "Work", professional: true },
   journal: {
     title: "Journal",
     group: "Ideas",
@@ -29,8 +22,8 @@ export const sections = {
     pending:
       "The full gallery and additional owner-approved photographs are planned.",
   },
-  philosophy: { title: "Philosophy", group: "Ideas" },
-  impact: { title: "Impact", group: "Ideas" },
+  philosophy: { title: "Philosophy", group: "Ideas", identity: true },
+  impact: { title: "Impact", group: "Ideas", identity: true },
   connect: { title: "Connect", group: "Contact" },
   contact: { title: "Contact", group: "Contact" },
   card: {

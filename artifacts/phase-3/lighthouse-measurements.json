@@ -1,0 +1,308 @@
+{
+  "baseline": [
+    {
+      "preset": "desktop",
+      "version": "13.7.0",
+      "fetchTime": "2026-12-09T07:58:42.627Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 422,
+      "cls": 0.0018,
+      "tbtMs": 120,
+      "failedSeo": [
+        "is-crawlable"
+      ]
+    },
+    {
+      "preset": "mobile",
+      "version": "13.7.0",
+      "fetchTime": "2026-12-09T07:58:57.242Z",
+      "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 66,
+      "lcpMs": 2189,
+      "cls": 0.017,
+      "tbtMs": 291,
+      "failedSeo": [
+        "is-crawlable"
+      ]
+    }
+  ],
+  "final": {
+    "home-desktop": {
+      "median": {
+        "performance": 99.5,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 393.5,
+        "cls": 0.0018,
+        "tbtMs": 68
+      },
+      "runs": [
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:03:24.861Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 394,
+          "cls": 0.0018,
+          "tbtMs": 100,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:03:40.371Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 393,
+          "cls": 0.0018,
+          "tbtMs": 36,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    },
+    "home-mobile": {
+      "median": {
+        "performance": 90.5,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 2185,
+        "cls": 0.017,
+        "tbtMs": 358
+      },
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:03:54.613Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 2183,
+          "cls": 0.017,
+          "tbtMs": 226,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:04:08.746Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 86,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 2187,
+          "cls": 0.017,
+          "tbtMs": 490,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    },
+    "about-desktop": {
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 391.5,
+        "cls": 0.0034,
+        "tbtMs": 39.5
+      },
+      "runs": [
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:04:23.758Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 393,
+          "cls": 0.0034,
+          "tbtMs": 43,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:04:38.996Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 390,
+          "cls": 0.0034,
+          "tbtMs": 36,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    },
+    "about-mobile": {
+      "median": {
+        "performance": 95,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 66,
+        "lcpMs": 2184,
+        "cls": 0.0002,
+        "tbtMs": 213
+      },
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:04:53.137Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 2183,
+          "cls": 0.0002,
+          "tbtMs": 179,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:05:07.158Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 66,
+          "lcpMs": 2185,
+          "cls": 0.0002,
+          "tbtMs": 247,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    },
+    "journey-desktop": {
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcpMs": 258.5,
+        "cls": 0.0036,
+        "tbtMs": 48.5
+      },
+      "runs": [
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:05:21.174Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 63,
+          "lcpMs": 259,
+          "cls": 0.0036,
+          "tbtMs": 47,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "desktop",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:05:35.681Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 63,
+          "lcpMs": 258,
+          "cls": 0.0036,
+          "tbtMs": 50,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    },
+    "journey-mobile": {
+      "median": {
+        "performance": 91,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 63,
+        "lcpMs": 912.5,
+        "cls": 0.0004,
+        "tbtMs": 383.5
+      },
+      "runs": [
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:05:49.689Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 90,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 63,
+          "lcpMs": 913,
+          "cls": 0.0004,
+          "tbtMs": 404,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        },
+        {
+          "preset": "mobile",
+          "version": "13.7.0",
+          "fetchTime": "2026-12-09T08:06:03.813Z",
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+          "performance": 92,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 63,
+          "lcpMs": 912,
+          "cls": 0.0004,
+          "tbtMs": 363,
+          "failedSeo": [
+            "is-crawlable"
+          ]
+        }
+      ]
+    }
+  }
+}

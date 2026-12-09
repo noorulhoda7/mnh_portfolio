@@ -4,6 +4,12 @@ Verified on 8 December 2026 in the Windows workspace using Node.js 24.19.0 and n
 
 **Classification: PASS.** The homepage and navigation passed local visual, functional, accessibility, production build and Worker verification. The median desktop and mobile performance scores met the target, with crawlability intentionally disabled.
 
+## Project presentation revision
+
+Verified on 9 December 2026. Selected Work uses the original typographic covers, project palettes and alternating desktop layout. The homepage and project detail routes render without project screenshots or device frames. Screenshot capture automation and its generated media were removed. Confirmed roles, technologies, project descriptions, live links and [public website research](PROJECT_RESEARCH.md) were retained.
+
+Full-page Chromium captures matched the original Phase 2 images pixel for pixel at 1440 px in dark mode and 390 px in light mode. The production build, TypeScript, ESLint, seven unit tests and 21 Playwright tests passed. The new regressions cover desktop alternation, mobile stacking, distinct project colors, live links and project details. Lighthouse and Worker results below refer to the original Phase 2 verification.
+
 ## Summary
 
 Phase 2 builds the premium homepage and responsive site navigation on the existing Next.js and OpenNext foundation. The homepage introduces Mohammad Noorul Hoda, presents five verified project entries, and gives recruiters, potential partners and other visitors working destinations.
@@ -82,7 +88,7 @@ The screenshots use Chromium and a local production build. Visual review covered
 
 ## Remaining decisions and Phase 3
 
-Confirm approved travel imagery and any permissions for group photographs. Approve project screenshots, a public résumé and any additional career details before they are used publicly. Confirm the canonical domain and indexing policy in a later release. Gallery, journaling and full recruiter features remain visibly planned. No deployment, production migration or GitHub push was performed.
+Confirm approved travel imagery and any permissions for group photographs. Approve a public résumé and any additional career details before they are used publicly. Confirm the canonical domain and indexing policy in a later release. Gallery, journaling and full recruiter features remain visibly planned. No deployment, production migration or GitHub push was performed.
 
 Proposed Phase 3 scope is the detailed Roots to Horizons journey, based on owner-reviewed milestones and approved photographs. Any immersive timeline should preserve the static, keyboard-accessible reading path. Phase 3 awaits explicit approval.
 

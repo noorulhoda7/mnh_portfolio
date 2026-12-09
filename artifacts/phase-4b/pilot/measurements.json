@@ -1,0 +1,558 @@
+{
+  "origin": "http://127.0.0.1:3213/",
+  "node": "v24.19.0",
+  "startedAt": "2026-12-09T11:38:54.947Z",
+  "config": {
+    "repetitions": 1,
+    "cleanContextPerRun": true,
+    "throttling": "simulate",
+    "recoveryMs": 750
+  },
+  "runs": [
+    {
+      "key": "home-mobile-1",
+      "name": "home",
+      "preset": "mobile",
+      "trial": 1,
+      "startedAt": "2026-12-09T11:38:56.352Z",
+      "freeMemory": 1992093696,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2392,
+      "scores": {
+        "performance": 67,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "lcp": 2309.9016999999994,
+        "cls": 0,
+        "tbt": 3603.5491499999994,
+        "fcp": 1034.9017,
+        "speedIndex": 3690.660536281295,
+        "scriptExecution": 1497.8239999999957,
+        "mainThread": 6900.335999999996
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 3313.7560000000003
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1826.543999999999
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 1441.4719999999957
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 174.1
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 101.3
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 24.223999999999972
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 18.94
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/",
+          "total": 3604.3160000000003,
+          "scripting": 12.847999999999981,
+          "scriptParseCompile": 9.407999999999992
+        },
+        {
+          "url": "Unattributable",
+          "total": 1652.1639999999989,
+          "scripting": 9.903999999999998,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 1468.895999999996,
+          "scripting": 1336.7439999999958,
+          "scriptParseCompile": 55.879999999999995
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "total": 80.11199999999998,
+          "scripting": 71.48399999999998,
+          "scriptParseCompile": 1.556
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/",
+          "duration": 1435.9999999999998,
+          "startTime": 792.45085
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 1129,
+          "startTime": 3748.4508499999993
+        },
+        {
+          "url": "Unattributable",
+          "duration": 1125.9999999999995,
+          "startTime": 2542.4508499999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/",
+          "duration": 171,
+          "startTime": 2228.4508499999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/",
+          "duration": 143,
+          "startTime": 2399.4508499999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "duration": 92,
+          "startTime": 4877.450849999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 88,
+          "startTime": 4969.450849999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "duration": 80,
+          "startTime": 3668.4508499999993
+        },
+        {
+          "url": "Unattributable",
+          "duration": 75,
+          "startTime": 667.45085
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 13019
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154533
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9342
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 1,
+          "bytes": 68908
+        }
+      },
+      "requestCount": 17,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "transferSize": 4835,
+          "resourceSize": 10548
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "projects-mobile-1",
+      "name": "projects",
+      "preset": "mobile",
+      "trial": 1,
+      "startedAt": "2026-12-09T11:39:12.644Z",
+      "freeMemory": 1537650688,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2281.5,
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "lcp": 1107.2964,
+        "cls": 0.02027911933334028,
+        "tbt": 144.99999999999977,
+        "fcp": 1107.2964,
+        "speedIndex": 1205.3743541969434,
+        "scriptExecution": 353.9360000000004,
+        "mainThread": 1698.3760000000009
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 982.424
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 366.3640000000013
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 214.57199999999986
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 87.20400000000001
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 30.999999999999986
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.812
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/projects",
+          "total": 1147.9440000000002,
+          "scripting": 12.467999999999995,
+          "scriptParseCompile": 8.567999999999996
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 337.2720000000004,
+          "scripting": 311.8120000000004,
+          "scriptParseCompile": 7.356
+        },
+        {
+          "url": "Unattributable",
+          "total": 156.7399999999999,
+          "scripting": 13.732000000000001,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/projects",
+          "duration": 493,
+          "startTime": 614.2964
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 195,
+          "startTime": 3036.8892
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8961
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154533
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9341
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "transferSize": 4835,
+          "resourceSize": 10548
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "petbasket-mobile-1",
+      "name": "petbasket",
+      "preset": "mobile",
+      "trial": 1,
+      "startedAt": "2026-12-09T11:39:23.334Z",
+      "freeMemory": 1537609728,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2404.5,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 100
+      },
+      "metrics": {
+        "lcp": 929.5844999999999,
+        "cls": 0.0001443663647731559,
+        "tbt": 129,
+        "fcp": 929.5844999999999,
+        "speedIndex": 982.0263610472168,
+        "scriptExecution": 318.6280000000004,
+        "mainThread": 991.1000000000007
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 340.72
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 323.8720000000004
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 228.1280000000004
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 60.46399999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 21.751999999999995
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.164
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/projects/petbasket",
+          "total": 443.57599999999996,
+          "scripting": 10.379999999999994,
+          "scriptParseCompile": 4.324000000000001
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 314.9120000000004,
+          "scripting": 286.0480000000004,
+          "scriptParseCompile": 7.976
+        },
+        {
+          "url": "Unattributable",
+          "total": 188.85200000000012,
+          "scripting": 9.899999999999999,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 179,
+          "startTime": 3044.37675
+        },
+        {
+          "url": "http://127.0.0.1:3213/projects/petbasket",
+          "duration": 160,
+          "startTime": 663.79225
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 6491
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154533
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9341
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "transferSize": 4835,
+          "resourceSize": 10548
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "invalid": [],
+  "traceSamples": {
+    "home-mobile-fast": {
+      "key": "home-mobile-1",
+      "tbt": 3603.5491499999994
+    },
+    "home-mobile-slow": {
+      "key": "home-mobile-1",
+      "tbt": 3603.5491499999994
+    },
+    "projects-mobile-fast": {
+      "key": "projects-mobile-1",
+      "tbt": 144.99999999999977
+    },
+    "projects-mobile-slow": {
+      "key": "projects-mobile-1",
+      "tbt": 144.99999999999977
+    },
+    "petbasket-mobile-fast": {
+      "key": "petbasket-mobile-1",
+      "tbt": 129
+    },
+    "petbasket-mobile-slow": {
+      "key": "petbasket-mobile-1",
+      "tbt": 129
+    }
+  },
+  "browser": "Chrome/159.0.8154.6"
+}

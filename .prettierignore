@@ -3,6 +3,8 @@ node_modules
 .open-next
 .wrangler
 artifacts/phase-2/lighthouse-*.json
+artifacts/phase-3/lighthouse-*.json
+artifacts/phase-4/lighthouse-*.json
 playwright-report
 test-results
 package-lock.json

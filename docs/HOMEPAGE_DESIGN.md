@@ -5,7 +5,7 @@
 MNH — Beyond Conventional pairs oversized Space Grotesk typography and a Playfair Display accent with a restrained drafting grid, a framed portrait and a warm point in the custom monogram. The motif appears in the opening and in the journey timeline. Dark mode uses Obsidian and cooler accents. Light mode uses Porcelain, heavier ink and muted blue. Both use the same type families and spacing tokens.
 
 - The hero leads with the owner’s name, signature statement, professional identity and short first-person introduction. In-page links lead to the identity and contact sections. Recruiter and profile links sit below the primary actions.
-- The dimensions section uses a ruled editorial list. Selected work pairs factual project entries with authentic website captures in browser and device frames. Typographic covers serve projects without verified media.
+- The dimensions section uses a ruled editorial list. Selected work pairs factual project entries with project-specific typographic covers. Rows alternate on desktop and stack on phones.
 - Roots to Horizons connects Saharsa, education and Vekrion Technology in a compact timeline. The venture gets a dedicated deep-blue chapter with its local business mission.
 - Capabilities distinguish Flutter experience, the development toolkit and academic foundations. The interests section pairs the casual portrait with personal interests.
 - Humanity and purpose use an editorial statement, values and inspirations. Three visitor pathways connect to recruiter information, contact and the journey. Direct email, WhatsApp, LinkedIn, GitHub and Vekrion links close the experience.

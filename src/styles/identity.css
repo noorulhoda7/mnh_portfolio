@@ -1,0 +1,333 @@
+.identity-page {
+  --identity-space: clamp(3rem, 7vw, 7rem);
+  --identity-gap: clamp(1.6rem, 5vw, 5rem);
+  --identity-ink: #101e36;
+  --identity-ink-fg: #f8f9fc;
+  --identity-ink-muted: #c6d1e4;
+  --identity-rule: var(--line);
+}
+.identity-page h2 {
+  font-size: clamp(1.8rem, 4.1vw, 3.9rem);
+  letter-spacing: -0.062em;
+}
+.identity-page h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 640;
+  letter-spacing: -0.037em;
+}
+.identity-hero,
+.identity-chapter,
+.identity-band,
+.principle-ledger {
+  padding-block: var(--identity-space);
+}
+.identity-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(3rem, 8vw, 7.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.079em;
+}
+.identity-lede {
+  max-width: 47ch;
+  color: var(--muted);
+}
+.identity-heading .identity-lede {
+  margin-block-start: var(--space-4);
+  font-size: clamp(1.03rem, 2vw, 1.36rem);
+}
+.identity-split,
+.profile-hero,
+.interests-hero {
+  display: grid;
+  align-items: start;
+  gap: var(--identity-gap);
+}
+.profile-hero,
+.interests-hero {
+  align-items: center;
+}
+.identity-portrait {
+  width: min(100%, 27rem);
+  padding: clamp(0.65rem, 2vw, 1.5rem);
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.identity-portrait .portrait-frame {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #172236;
+  aspect-ratio: 1 / 1.02;
+}
+.identity-portrait .portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.identity-portrait .portrait-casual img {
+  object-position: center 37%;
+}
+.identity-portrait .portrait-fallback {
+  color: #fff;
+}
+.identity-portrait .portrait-fallback svg {
+  width: 6.5rem;
+  height: auto;
+}
+.identity-portrait figcaption {
+  padding-top: 0.65rem;
+  color: var(--muted);
+  font: 0.72rem/1.55 var(--technical);
+}
+.identity-band {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+.identity-ink {
+  --identity-rule: #53617a;
+  --accent: #bdd0ff;
+  --warm: #e4c89f;
+  --muted: var(--identity-ink-muted);
+  --focus: #bdd0ff;
+  border-color: var(--identity-rule);
+  background: var(--identity-ink);
+  color: var(--identity-ink-fg);
+}
+.identity-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.identity-copy p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+.identity-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 620;
+  text-decoration: underline;
+}
+.identity-link svg {
+  flex-shrink: 0;
+}
+.identity-heading .identity-link {
+  margin-block-start: var(--space-2);
+  font-size: 0.93rem;
+}
+.identity-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-start: var(--space-3);
+}
+.identity-tags li {
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.55rem;
+  font: 0.75rem/1.5 var(--technical);
+}
+.identity-chapter .identity-lede {
+  margin-block-start: var(--space-3);
+}
+.identity-education {
+  display: grid;
+  gap: 0.45rem;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.identity-education .eyebrow {
+  margin: 0;
+}
+.identity-education h2 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  letter-spacing: -0.04em;
+}
+.identity-education p:not(.eyebrow) {
+  color: var(--muted);
+}
+.identity-ruled li {
+  border-top: 1px solid var(--identity-rule);
+  padding: 0.85rem 0;
+}
+.identity-reading {
+  padding-block: var(--space-5);
+}
+.identity-reading ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.journey-hero,
+.impact-hero {
+  background-image: linear-gradient(90deg, #bed4ff15 1px, transparent 1px);
+  background-size: clamp(3rem, 8vw, 7rem) 100%;
+}
+.journey-intro-note {
+  margin-top: var(--space-3);
+  max-width: 42ch;
+  color: var(--muted);
+}
+.journey-index {
+  display: grid;
+  gap: var(--identity-gap);
+  padding-block: clamp(2.2rem, 6vw, 5rem);
+}
+.chapter-nav .eyebrow {
+  margin-bottom: 0.6rem;
+}
+.chapter-nav ol {
+  border-block-start: 1px solid var(--line);
+}
+.chapter-nav li {
+  border-block-end: 1px solid var(--line);
+}
+.chapter-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.35rem;
+  font-size: 0.9rem;
+}
+.chapter-nav a span {
+  color: var(--warm);
+  font: 0.72rem/1 var(--technical);
+}
+.chapter-nav a:is(:hover, [aria-current]) {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.journey-chapters {
+  border-inline-start: 1px solid var(--control-line);
+}
+.journey-chapter {
+  position: relative;
+  padding: 0 0 clamp(2.1rem, 5vw, 5rem) clamp(1.1rem, 3vw, 2.5rem);
+}
+.journey-chapter:last-child {
+  padding-block-end: 0.25rem;
+}
+.journey-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0.35rem auto auto -0.29rem;
+  width: 0.56rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--warm);
+}
+.journey-chapter section {
+  scroll-margin-block-start: 5.6rem;
+}
+.journey-chapter section:target h2 {
+  color: var(--accent);
+}
+.journey-chapter h2 {
+  margin-bottom: 0.85rem;
+}
+.journey-chapter p:not(.eyebrow) {
+  max-width: 65ch;
+  color: var(--muted);
+}
+.journey-chapter .journey-record {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-inline-start: 2px solid var(--line);
+  background: var(--surface);
+}
+.journey-chapter .identity-link {
+  margin-inline-end: var(--space-3);
+}
+
+.philosophy-hero {
+  display: grid;
+  gap: var(--identity-gap);
+  align-items: end;
+  border-block-end: 1px solid var(--line);
+}
+.identity-manifesto {
+  color: var(--accent);
+  font: 500 clamp(1.8rem, 4.6vw, 4.5rem)/1.18 var(--editorial);
+  letter-spacing: -0.055em;
+}
+.identity-manifesto span {
+  display: block;
+}
+.principle-ledger section,
+.impact-commitments section {
+  padding-block: clamp(1rem, 3vw, 2.1rem);
+  display: grid;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.principle-ledger p,
+.impact-commitments p {
+  max-width: 65ch;
+  color: var(--muted);
+}
+.inspiration-list div {
+  padding-block: 1rem;
+  border-top: 1px solid var(--identity-rule);
+}
+.inspiration-list dt {
+  font: 650 clamp(1.25rem, 2.5vw, 2rem)/1.15 var(--heading);
+}
+.inspiration-list dd {
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.impact-hero .identity-lede {
+  font: 500 clamp(1.35rem, 3.2vw, 2.55rem)/1.35 var(--editorial);
+  max-width: 31ch;
+}
+.interest-ledger {
+  padding-block-start: 0;
+}
+
+@media (min-width: 48rem) {
+  .identity-split {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+  .profile-hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+  .interests-hero {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+  .philosophy-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .principle-ledger section {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--identity-gap);
+  }
+  .journey-index {
+    grid-template-columns: minmax(12rem, 0.36fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .chapter-nav {
+    position: sticky;
+    top: 6rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .interests-hero .identity-heading {
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity-link svg {
+    transition: transform var(--duration) var(--ease);
+  }
+  .identity-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}

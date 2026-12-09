@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ProjectCover } from "@/features/projects/project-cover";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container, TextLink } from "@/components/ui/primitives";
@@ -149,8 +148,14 @@ export function SelectedWork() {
         <ol className="work-ledger">
           {selectedWork.map((project) => (
             <li key={project.slug}>
-              <ProjectCover slug={project.slug} title={project.title} category={project.category}
-                desktop={project.media?.captures?.cover} mobile={project.media?.captures?.mobile} />
+              <div
+                className="project-cover"
+                data-project={project.slug}
+                aria-hidden="true"
+              >
+                <span>{project.category}</span>
+                <strong>{project.title}</strong>
+              </div>
               <div className="work-details">
                 <p className="sr-only">{project.category}</p>
                 <h3>

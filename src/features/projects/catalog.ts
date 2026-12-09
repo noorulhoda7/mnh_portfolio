@@ -1,11 +1,18 @@
-import { projectMedia, type ProjectMedia } from "./media";
 import { research, type ProjectResearch } from "./research";
+
+export const projectGroups = {
+  ventures: "Entrepreneurial ventures",
+  collaborative: "Professional and collaborative projects",
+  independent: "Independent development",
+  academic: "Academic and research projects",
+} as const;
 
 type ProjectIdentity = {
   slug: string;
   title: string;
   role: string;
   status: string;
+  group: keyof typeof projectGroups;
   description?: string;
   url?: `https://${string}`;
 };
@@ -13,6 +20,7 @@ type ProjectIdentity = {
 const identities: readonly ProjectIdentity[] = [
   {
     slug: "petbasket",
+    group: "collaborative",
     title: "PetBasket",
     role: "Flutter Developer Intern",
     status: "Production mobile application",
@@ -20,6 +28,7 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "angel-home-salon",
+    group: "collaborative",
     title: "Angel Home Salon",
     role: "Flutter Developer",
     status: "Live and operational",
@@ -28,6 +37,7 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "askmaa",
+    group: "collaborative",
     title: "Askmaa",
     role: "Team Member / Collaborator",
     status: "Live and operational",
@@ -36,6 +46,7 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "sajdah",
+    group: "ventures",
     title: "Sajdah",
     role: "Founder & Developer",
     status: "Live and operational",
@@ -43,6 +54,7 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "janvritt",
+    group: "independent",
     title: "JanVritt",
     role: "Independent Developer",
     status: "Live digital news platform",
@@ -50,12 +62,14 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "zaien",
+    group: "collaborative",
     title: "Zaien",
     role: "Team Member / Collaborator",
     status: "Prototype / MVP",
   },
   {
     slug: "vekrion-technology",
+    group: "ventures",
     title: "Vekrion Technology",
     role: "Founder & Developer",
     status: "Live and operational",
@@ -63,31 +77,32 @@ const identities: readonly ProjectIdentity[] = [
   },
   {
     slug: "jobpilot-ai",
+    group: "independent",
     title: "JobPilot AI",
     role: "Independent Developer",
     status: "On hold",
   },
   {
     slug: "shifting-wallah",
+    group: "ventures",
     title: "Shifting Wallah",
     role: "Full Stack Developer",
     status: "Operational status pending confirmation",
   },
   {
     slug: "smart-campus-face-attendance",
+    group: "academic",
     title: "Smart Campus Face Attendance",
     role: "Academic project developer",
     status: "Academic project",
   },
 ];
 
-type Project = ProjectIdentity & {
+export type Project = ProjectIdentity & {
   research?: ProjectResearch;
-  media?: ProjectMedia;
 };
 
 export const projects: readonly Project[] = identities.map((identity) => ({
   ...identity,
   research: research[identity.slug],
-  media: projectMedia[identity.slug],
 }));

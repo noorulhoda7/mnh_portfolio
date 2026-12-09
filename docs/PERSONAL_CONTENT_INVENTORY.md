@@ -1,0 +1,27 @@
+# Personal content inventory
+
+The Phase 3 brief is the source for personal claims. The existing owner and project records supply the public name, hometown, education, social profiles, live project links and professional roles. The résumé directory contains guidance and no verified résumé. No credential was added from a filename or an assumption.
+
+| Content                                                                                                                                          | Status                                                                                                       | Public use                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Raised in Saharsa, Bihar                                                                                                                         | Owner-confirmed                                                                                              | About and Journey                                                |
+| B.Tech in Computer Science and Engineering (Data Science), ABES Engineering College, Ghaziabad, 2022–2026                                        | Owner-confirmed formal education                                                                             | About and Journey                                                |
+| PetBasket Flutter Developer internship, January–June 2026                                                                                        | Dates supplied in the Phase 3 brief. Existing project record confirms the role and production mobile context | Journey                                                          |
+| Interest in entrepreneurship through Shark Tank, Vekrion Technology’s mission and startup challenges                                             | Owner-confirmed                                                                                              | About and Journey                                                |
+| Family, Muhammad Ali and Dr. A.P.J. Abdul Kalam                                                                                                  | Owner-confirmed as inspirations                                                                              | Philosophy, with brief editorial descriptions                    |
+| Personality traits, values and interests                                                                                                         | Owner-confirmed self-description                                                                             | About, Philosophy and Beyond the Work                            |
+| Global company, leadership, entrepreneurship, financial independence, international education and MBA, networking, innovation and helping others | Aspirations                                                                                                  | About and Journey                                                |
+| Technology, human dignity and meaningful collaboration                                                                                           | Personal commitments expressed as first-person site copy                                                     | Impact                                                           |
+| Documented social initiatives and outcomes                                                                                                       | Awaiting evidence                                                                                            | Empty initiative collection, with an explicit future-facing note |
+
+The supplied signature philosophy is reproduced as the owner’s own guiding statement. On-page reflections, the impact lead and chapter transitions are proposed editorial copy. They do not attribute historical quotations, imply achievements or introduce dates for personal events beyond those supplied.
+
+## Education items awaiting review
+
+Keep additional formal education, training courses, participation, competition qualification and professional certifications as distinct categories. Each requires its title, issuing organization, date and evidence. Any AWS course or training should be described as training or course completion unless the owner provides evidence of an official AWS certification. No award, qualification, certificate image or verification link was added.
+
+## Photography
+
+The About and interests pages reuse the previously approved local professional and casual portraits, respectively. The existing optimized WebP variants and descriptive alternatives are used. When a variant set is incomplete, the original monogram fallback renders without a broken image request. The alternate casual file, travel images and group images were not selected. Travel photography still requires approval, and group photography requires permission from the people shown. The Journey, Philosophy and Impact pages rely on type and spacing.
+
+Additional career detail, approved résumé copy, travel and group photos, and documentary evidence for any future initiatives remain under owner review.
