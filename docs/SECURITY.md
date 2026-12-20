@@ -2,7 +2,7 @@
 
 ## Active controls
 
-- Administrative URLs fail closed with 404 responses and an explicit noindex header. The app exposes public read-only routes and no private data endpoints.
+- Administrative URLs fail closed with 404 responses by default and set noindex and private no-store headers. On an explicitly configured loopback preview, owner sign-in and session management use PostgreSQL. The public site remains read-only. [Owner authentication](AUTHENTICATION.md)
 - Site configuration validates an optional HTTP origin and requires an HTTPS origin before opt-in indexing. Errors report variable names without their values.
 - Security headers disable MIME sniffing and framing and restrict referrers, permissions, form destinations and object embedding. The baseline CSP permits Next.js bootstrap scripts. A strict script policy requires a separate Worker and rendering compatibility review.
 - Typed content renders as React text. External links allow HTTPS and mailto. The structured data script escapes opening angle brackets. Source-controlled environment documentation uses illustrative values.

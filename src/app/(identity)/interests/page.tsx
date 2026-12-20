@@ -1,5 +1,9 @@
 import { Container } from "@/components/ui/primitives";
-import { approvedPortraits, interests } from "@/content/personal";
+import {
+  approvedPortraits,
+  interests as fixtureInterests,
+} from "@/content/personal";
+import { publishedSection } from "@/features/cms/public-content";
 import {
   EditorialHeader,
   IdentityData,
@@ -13,7 +17,8 @@ const description =
   "The interests that shape Mohammad Noorul Hoda’s life beyond engineering, including travel, reading, research and human connections.";
 export const metadata = identityMetadata(title, description, "/interests");
 
-export default function Interests() {
+export default async function Interests() {
+  const interests = await publishedSection("INTERESTS", fixtureInterests);
   return (
     <>
       <IdentityData title={title} description={description} path="/interests" />

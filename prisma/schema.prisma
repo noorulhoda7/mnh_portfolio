@@ -3,6 +3,12 @@ generator client {
   output   = "../src/generated/prisma"
 }
 
+generator workerClient {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-workerd"
+  runtime  = "workerd"
+}
+
 datasource db {
   provider = "postgresql"
 }
@@ -14,18 +20,19 @@ enum PublishStatus {
 }
 
 model AdminUser {
-  id          String     @id @default(uuid()) @db.Uuid
-  email       String     @unique
-  disabledAt  DateTime?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  accounts    Account[]
-  sessions    Session[]
-  auditEvents AuditLog[]
+  id           String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String     @unique
+  passwordHash String?
+  disabledAt   DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  accounts     Account[]
+  sessions     Session[]
+  auditEvents  AuditLog[]
 }
 
 model Account {
-  id              String    @id @default(uuid()) @db.Uuid
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   adminId         String    @db.Uuid
   provider        String
   providerSubject String
@@ -37,7 +44,7 @@ model Account {
 }
 
 model Session {
-  id          String    @id @default(uuid()) @db.Uuid
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   adminId     String    @db.Uuid
   tokenDigest String    @unique
   expiresAt   DateTime
@@ -49,7 +56,7 @@ model Session {
 }
 
 model Profile {
-  id          String       @id @default(uuid()) @db.Uuid
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   key         String       @unique
   name        String
   hometown    String
@@ -62,7 +69,7 @@ model Profile {
 }
 
 model SocialLink {
-  id        String  @id @default(uuid()) @db.Uuid
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   profileId String  @db.Uuid
   label     String
   url       String
@@ -74,7 +81,7 @@ model SocialLink {
 }
 
 model Education {
-  id          String   @id @default(uuid()) @db.Uuid
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   profileId   String   @db.Uuid
   institution String
   degree      String
@@ -89,7 +96,7 @@ model Education {
 }
 
 model Experience {
-  id           String    @id @default(uuid()) @db.Uuid
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   profileId    String    @db.Uuid
   organization String
   role         String
@@ -105,7 +112,7 @@ model Experience {
 }
 
 model Project {
-  id          String            @id @default(uuid()) @db.Uuid
+  id          String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   slug        String            @unique
   status      PublishStatus     @default(DRAFT)
   draft       ProjectRevision?  @relation("ProjectDraft", fields: [draftId, id], references: [id, projectId], onDelete: NoAction, onUpdate: NoAction)
@@ -124,28 +131,30 @@ model Project {
 }
 
 model ProjectRevision {
-  id             String              @id @default(uuid()) @db.Uuid
-  projectId      String              @db.Uuid
-  title          String
-  role           String
-  summary        String?
-  externalUrl    String?
-  lifecycle      String
-  seoTitle       String?
-  seoDescription String?
-  createdAt      DateTime            @default(now())
-  project        Project             @relation("ProjectHistory", fields: [projectId], references: [id], onDelete: Cascade)
-  draftOf        Project?            @relation("ProjectDraft")
-  publishedFor   Project?            @relation("ProjectPublished")
-  technologies   ProjectTechnology[]
-  media          ProjectMedia[]
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId         String              @db.Uuid
+  title             String
+  role              String
+  summary           String?
+  externalUrl       String?
+  lifecycle         String
+  seoTitle          String?
+  seoDescription    String?
+  content           Json?
+  verificationNotes String?
+  createdAt         DateTime            @default(now())
+  project           Project             @relation("ProjectHistory", fields: [projectId], references: [id], onDelete: Cascade)
+  draftOf           Project?            @relation("ProjectDraft")
+  publishedFor      Project?            @relation("ProjectPublished")
+  technologies      ProjectTechnology[]
+  media             ProjectMedia[]
 
   @@unique([id, projectId])
   @@index([projectId, createdAt])
 }
 
 model Technology {
-  id       String              @id @default(uuid()) @db.Uuid
+  id       String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name     String              @unique
   projects ProjectTechnology[]
 }
@@ -163,17 +172,28 @@ model ProjectTechnology {
 }
 
 model MediaAsset {
-  id          String         @id @default(uuid()) @db.Uuid
-  provider    String
-  assetKey    String
-  mimeType    String
-  width       Int?
-  height      Int?
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
-  projectUses ProjectMedia[]
+  editorialUses    ContentRevisionMedia[]
+  id               String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  provider         String
+  assetKey         String
+  mimeType         String
+  width            Int?
+  height           Int?
+  byteSize         Int?
+  data             Bytes?
+  category         String                 @default("document")
+  altText          String?
+  caption          String?
+  consentConfirmed Boolean                @default(false)
+  status           PublishStatus          @default(DRAFT)
+  publishedAt      DateTime?
+  resumes          ResumeVersion[]
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  projectUses      ProjectMedia[]
 
   @@unique([provider, assetKey])
+  @@index([status, category])
 }
 
 model ProjectMedia {
@@ -190,14 +210,100 @@ model ProjectMedia {
 }
 
 model AuditLog {
-  id         String     @id @default(uuid()) @db.Uuid
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   adminId    String?    @db.Uuid
   action     String
   entityType String
   entityId   String
+  context    Json?
   createdAt  DateTime   @default(now())
   admin      AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
 
   @@index([adminId, createdAt])
   @@index([entityType, entityId, createdAt])
+}
+
+enum ContentDomain {
+  PROFILE
+  SOCIAL_LINKS
+  EDUCATION
+  EXPERIENCE
+  SKILLS
+  VENTURES
+  JOURNEY
+  PHILOSOPHY
+  INTERESTS
+  IMPACT
+  ACHIEVEMENTS
+  HOMEPAGE
+  SETTINGS
+  AVAILABILITY
+}
+
+// A section is a publication unit. Its immutable revisions hold validated
+// domain-specific data, including ordered entries in sections such as Journey.
+model ContentEntry {
+  id          String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  domain      ContentDomain
+  key         String
+  status      PublishStatus     @default(DRAFT)
+  position    Int               @default(0)
+  publishedAt DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  draftId     String?           @db.Uuid
+  publishedId String?           @db.Uuid
+  draft       ContentRevision?  @relation("ContentDraft", fields: [draftId, id], references: [id, entryId], onDelete: NoAction, onUpdate: NoAction)
+  published   ContentRevision?  @relation("ContentPublished", fields: [publishedId, id], references: [id, entryId], onDelete: NoAction, onUpdate: NoAction)
+  revisions   ContentRevision[] @relation("ContentHistory")
+
+  @@unique([domain, key])
+  @@unique([draftId, id])
+  @@unique([publishedId, id])
+  @@index([domain, status, position])
+}
+
+model ContentRevision {
+  media        ContentRevisionMedia[]
+  id           String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entryId      String                 @db.Uuid
+  payload      Json
+  createdAt    DateTime               @default(now())
+  entry        ContentEntry           @relation("ContentHistory", fields: [entryId], references: [id], onDelete: Cascade)
+  draftOf      ContentEntry?          @relation("ContentDraft")
+  publishedFor ContentEntry?          @relation("ContentPublished")
+
+  @@unique([id, entryId])
+  @@index([entryId, createdAt])
+}
+
+model ContentRevisionMedia {
+  revisionId String          @db.Uuid
+  mediaId    String          @db.Uuid
+  revision   ContentRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  media      MediaAsset      @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([revisionId, mediaId])
+  @@index([mediaId])
+}
+
+model ResumeVersion {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  mediaId    String     @db.Uuid
+  name       String
+  uploadedAt DateTime   @default(now())
+  revisedAt  DateTime?
+  approvedAt DateTime?
+  active     Boolean    @default(false)
+  media      MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@index([mediaId])
+}
+
+model LoginThrottle {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
 }

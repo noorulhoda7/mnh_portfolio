@@ -1,16 +1,33 @@
 # Database schema
 
-Prisma models a PostgreSQL foundation independently of the typed fixtures that drive the public site. Generate and validate locally without a database connection. Prisma CLI reads `DATABASE_URL` from the process environment when a database command eventually needs it.
+Use PostgreSQL 14 or newer with UTF-8. The Phase 5A migration initializes a fresh local database. The public site still starts without a database.
 
-| Domain           | Models                                                                |
-| ---------------- | --------------------------------------------------------------------- |
-| Identity         | AdminUser, Account, Session                                           |
-| Profile          | Profile, SocialLink, Education, Experience                            |
-| Projects         | Project, ProjectRevision, Technology, ProjectTechnology, ProjectMedia |
-| Assets and audit | MediaAsset, AuditLog                                                  |
+| Domain                         | Models and initial coverage                                                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity                       | `AdminUser`, `Account`, `Session`, `LoginThrottle`                                                                                                                                                    |
+| Projects                       | `Project`, `ProjectRevision`, `Technology`, `ProjectTechnology`, `ProjectMedia`                                                                                                                       |
+| Editorial content              | `ContentEntry` and `ContentRevision` cover profile copy, education, experience, skills, ventures, journey, philosophy, interests, impact, achievements, homepage, contacts, settings and availability |
+| Relational profile scaffolding | Existing `Profile`, `SocialLink`, `Education`, `Experience` remain available. The current import uses one editorial revision per section for atomic publication                                       |
+| Assets                         | `MediaAsset` tracks provider keys and publication state. `ResumeVersion` tracks approval and selection                                                                                                |
+| Audit                          | `AuditLog` references the actor where available and retains the event if the actor is removed                                                                                                         |
 
-UUIDs identify records. Provider identities, public slugs and provider asset keys have unique constraints. Junction records use compound keys. Entries provide ordering keys and indexes for ordered reads. Foreign keys enforce revision ownership with compound relations. Audit rows retain actor references where available and survive actor deletion.
+PostgreSQL generates UUIDs with `gen_random_uuid()`. An entity's compound foreign keys constrain its revision pointers to revisions that actually belong to it. Publication checks require a public revision and timestamp when a record is published. The migration uses a partial unique index to allow one active résumé, and a check constraint requires that version to be approved. Creating a draft leaves the published pointer intact. Application publishing must update status, pointer and audit record in one transaction.
 
-Project revisions carry display data and SEO metadata. A draft pointer and published pointer refer to separate revisions. Application code must publish atomically, retain immutable published revisions and return public projects only when the status is PUBLISHED and the published pointer exists. Future SQL migrations should add publication state checks and role grants. Administrative identity columns are scaffolding and require adaptation if the selected authentication provider has a different storage contract. Account records do not store provider tokens. Session storage expects a token digest.
+## Local migration and import
 
-Introduce Skill, SkillCategory, Venture, Achievement, Certificate, JourneyMilestone, Article, ArticleCategory, Tag, GalleryCollection, Testimonial, Enquiry, NewsletterSubscriber, VisitorFeedback, AvailabilityStatus and SiteSetting with the features that own their lifecycle, privacy and publishing rules. Test the first migration against disposable local PostgreSQL with representative records before requesting approval for a remote migration. Schema validation and client generation exercise schema tooling only.
+Phase 5F adds `ContentRevisionMedia`, a foreign-key relation between a revision and its referenced media. It protects portraits and certificates needed by historical revisions from deletion.
+
+Set `DATABASE_URL` to a loopback development database connection and `DIRECT_DATABASE_URL` to its direct migration connection if credentials differ. Keep the values outside source control. Use a fresh disposable database named `mnh_test` for database tests. Confirm the terminal variables identify the intended local database before running Prisma Migrate.
+
+```sh
+npm run db:validate
+npm run db:generate
+npx prisma migrate deploy
+npm run db:seed
+npm run db:seed
+npm run db:verify
+```
+
+The import validates existing typed fixtures with Zod, creates all ten projects with their roles, live links, technologies, contributions and case-study palettes, and creates fourteen editorial sections. The second run creates zero entries. The import skips existing slugs and domain keys so it preserves owner edits and unpublished states. Imported payloads exclude private credentials, unapproved assets and internal verification notes. A local database advisory lock serializes concurrent imports.
+
+The database smoke check uses a fresh seeded database, checks publication constraints and rolls back its temporary draft. Credentials, runtime and migration roles must remain isolated across environments. Remote migration requires explicit owner authorization and a separately tested backup and restore procedure.

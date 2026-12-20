@@ -5,6 +5,9 @@ node_modules
 artifacts/phase-2/lighthouse-*.json
 artifacts/phase-3/lighthouse-*.json
 artifacts/phase-4/lighthouse-*.json
+artifacts/phase-4b/**/measurements.json
+artifacts/phase-5/**/measurements.json
+artifacts/phase-5f/**/measurements.json
 playwright-report
 test-results
 package-lock.json

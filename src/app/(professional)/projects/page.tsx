@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { pageMetadata } from "@/config/metadata";
-import { projects } from "@/features/projects/catalog";
+import { readProjects } from "@/features/cms/public-content";
 import { ProjectUniverse } from "@/features/projects/universe";
 import { ProfessionalLink } from "@/features/professional/editorial";
 
@@ -14,23 +14,32 @@ export const metadata = pageMetadata(
   "/projects",
 );
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await readProjects();
   return (
     <Container className="page">
       <SectionHeading eyebrow="Projects" title="Project Universe">
-        <p>{description}</p>
+        <p>
+          {projects.length === 10
+            ? description
+            : "Explore published work across entrepreneurship, professional collaboration, independent development and academic work."}
+        </p>
       </SectionHeading>
       <ProfessionalLink href="#all-projects">
         Browse the complete project list
       </ProfessionalLink>
-      <ProjectUniverse />
+      <ProjectUniverse projects={projects} />
       <section
         id="all-projects"
         className="project-directory"
         tabIndex={-1}
         aria-labelledby="project-directory-title"
       >
-        <h2 id="project-directory-title">All ten projects</h2>
+        <h2 id="project-directory-title">
+          {projects.length === 10
+            ? "All ten projects"
+            : "All published projects"}
+        </h2>
         <ul className="project-list">
           {projects.map((project) => (
             <li key={project.slug}>

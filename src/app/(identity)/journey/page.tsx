@@ -1,5 +1,10 @@
 import { Container } from "@/components/ui/primitives";
-import { chapters, education, internship } from "@/content/personal";
+import {
+  chapters as fixtureChapters,
+  education as fixtureEducation,
+  internship as fixtureInternship,
+} from "@/content/personal";
+import { publishedSection } from "@/features/cms/public-content";
 import { ChapterNav } from "@/features/identity/chapter-nav";
 import {
   EditorialHeader,
@@ -14,7 +19,12 @@ const description =
   "Six chapters from Saharsa through engineering, the PetBasket internship and building Vekrion Technology, with a look at what comes next.";
 export const metadata = identityMetadata(title, description, "/journey");
 
-export default function Journey() {
+export default async function Journey() {
+  const [chapters, education, internship] = await Promise.all([
+    publishedSection("JOURNEY", fixtureChapters),
+    publishedSection("EDUCATION", fixtureEducation),
+    publishedSection("EXPERIENCE", fixtureInternship),
+  ]);
   return (
     <>
       <IdentityData title={title} description={description} path="/journey" />
@@ -64,7 +74,7 @@ export default function Journey() {
                     PetBasket project details
                   </EditorialLink>
                 )}
-                {"link" in chapter && (
+                {"link" in chapter && chapter.link && (
                   <EditorialLink href={chapter.link.href}>
                     {chapter.link.label}
                   </EditorialLink>

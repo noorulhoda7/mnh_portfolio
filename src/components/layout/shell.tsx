@@ -7,9 +7,30 @@ import { Wordmark } from "@/components/brand/mark";
 import { primaryNav } from "@/config/routes";
 import { emailHref, owner, whatsappHref } from "@/content/owner";
 import { Navigation } from "./navigation";
+import {
+  optionalPublishedSection,
+  usesPublishedContent,
+} from "@/features/cms/public-content";
 import "@/styles/shell.css";
 
-export function Shell({ children }: { children: ReactNode }) {
+export async function Shell({ children }: { children: ReactNode }) {
+  const [profile, settings, links] = await Promise.all([
+    optionalPublishedSection("PROFILE").catch(() => undefined),
+    optionalPublishedSection("SETTINGS").catch(() => undefined),
+    optionalPublishedSection("SOCIAL_LINKS").catch(() => undefined),
+  ]);
+  const email = usesPublishedContent
+    ? links?.find((link) => link.label === "Email")
+    : { href: emailHref };
+  const whatsapp = usesPublishedContent
+    ? links?.find((link) => link.label === "WhatsApp")
+    : { href: whatsappHref };
+  const linkedin = usesPublishedContent
+    ? links?.find((link) => link.label === "LinkedIn")?.href
+    : owner.links.LinkedIn;
+  const github = usesPublishedContent
+    ? links?.find((link) => link.label === "GitHub")?.href
+    : owner.links.GitHub;
   return (
     <>
       <SkipLink />
@@ -42,7 +63,11 @@ export function Shell({ children }: { children: ReactNode }) {
               >
                 <Wordmark />
               </Link>
-              <p className="footer-statement">{owner.statement}</p>
+              <p className="footer-statement">
+                {settings?.footer ??
+                  profile?.statement ??
+                  (usesPublishedContent ? "" : owner.statement)}
+              </p>
             </div>
             <nav aria-label="Footer" className="footer-directory">
               {primaryNav
@@ -57,21 +82,37 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             </nav>
             <div className="footer-contact">
-              <TextLink href={emailHref}>{owner.email}</TextLink>
-              <TextLink href={whatsappHref}>WhatsApp {owner.whatsapp}</TextLink>
+              {email && (
+                <TextLink href={email.href}>
+                  {profile?.email ??
+                    (usesPublishedContent ? "Email" : owner.email)}
+                </TextLink>
+              )}
+              {whatsapp && (
+                <TextLink href={whatsapp.href}>
+                  WhatsApp{" "}
+                  {profile?.whatsapp ??
+                    (usesPublishedContent ? "" : owner.whatsapp)}
+                </TextLink>
+              )}
               <div>
-                <TextLink href={owner.links.LinkedIn}>
-                  LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-                </TextLink>
-                <TextLink href={owner.links.GitHub}>
-                  GitHub <ArrowUpRight size={14} aria-hidden="true" />
-                </TextLink>
+                {linkedin && (
+                  <TextLink href={linkedin}>
+                    LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
+                  </TextLink>
+                )}
+                {github && (
+                  <TextLink href={github}>
+                    GitHub <ArrowUpRight size={14} aria-hidden="true" />
+                  </TextLink>
+                )}
               </div>
             </div>
           </div>
           <div className="footer-baseline">
             <p>
-              © {new Date().getFullYear()} {owner.name}
+              © {new Date().getFullYear()}{" "}
+              {profile?.name ?? (usesPublishedContent ? "MNH" : owner.name)}
             </p>
             <a href="#">
               Back to top <ArrowUp size={15} aria-hidden="true" />

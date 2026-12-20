@@ -1,6 +1,7 @@
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { pageMetadata } from "@/config/metadata";
-import { professionalCapabilities } from "@/content/professional";
+import { professionalCapabilities as fixtureCapabilities } from "@/content/professional";
+import { publishedSection } from "@/features/cms/public-content";
 import {
   ProfessionalLedger,
   ProfessionalLink,
@@ -14,7 +15,11 @@ export const metadata = pageMetadata(
   "/skills",
 );
 
-export default function Skills() {
+export default async function Skills() {
+  const professionalCapabilities = await publishedSection(
+    "SKILLS",
+    fixtureCapabilities,
+  );
   return (
     <Container className="page">
       <SectionHeading

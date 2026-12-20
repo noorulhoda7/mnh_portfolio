@@ -100,6 +100,15 @@ const identities: readonly ProjectIdentity[] = [
 
 export type Project = ProjectIdentity & {
   research?: ProjectResearch;
+  coverText?: string;
+  palette?: { background: string; foreground: string; accent: string };
+  businessObjectives?: string;
+  developmentApproach?: string;
+  challenges?: string;
+  learningOutcomes?: string;
+  featured?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
 };
 
 export const projects: readonly Project[] = identities.map((identity) => ({

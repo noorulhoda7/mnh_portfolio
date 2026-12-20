@@ -1,5 +1,6 @@
 import { Container, TextLink } from "@/components/ui/primitives";
-import { impact } from "@/content/personal";
+import { impact as fixtureImpact } from "@/content/personal";
+import { publishedSection } from "@/features/cms/public-content";
 import {
   EditorialHeader,
   IdentityData,
@@ -12,7 +13,8 @@ const description =
   "Mohammad Noorul Hoda’s commitments to human dignity, accessible technology and meaningful collaboration.";
 export const metadata = identityMetadata(title, description, "/impact");
 
-export default function Impact() {
+export default async function Impact() {
+  const impact = await publishedSection("IMPACT", fixtureImpact);
   return (
     <>
       <IdentityData title={title} description={description} path="/impact" />

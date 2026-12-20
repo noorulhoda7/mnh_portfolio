@@ -29,7 +29,9 @@ npm run worker:build
 npm run worker:preview
 ```
 
-Playwright starts the previously built production application on port 3210. Worker commands build and preview locally. `DATABASE_URL` is reserved for future database use. Keep indexing disabled for development and previews. See [.env.example](.env.example).
+Playwright starts the previously built production application on port 3210. Worker commands build and preview locally. A separate local PostgreSQL database is optional for the public site and required for the local owner sign-in. Keep indexing disabled for development and previews. See [.env.example](.env.example), the [database setup](docs/DATABASE_SCHEMA.md) and [local owner provisioning](docs/AUTHENTICATION.md).
+
+To preview published database content, seed an isolated database and set `CMS_PUBLISHED_CONTENT=true` for the build, then start the preview with the database URL in its process environment. The [admin guide](docs/ADMIN_USER_GUIDE.md) covers editing and publication.
 
 ## Project docs
 

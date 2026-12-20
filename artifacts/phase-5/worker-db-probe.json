@@ -1,0 +1,44 @@
+[
+  {
+    "route": "/",
+    "status": 200,
+    "elapsedMs": 239,
+    "selectCalls": 4
+  },
+  {
+    "route": "/projects",
+    "status": 200,
+    "elapsedMs": 148,
+    "selectCalls": 2
+  },
+  {
+    "route": "/projects/petbasket",
+    "status": 200,
+    "elapsedMs": 181,
+    "selectCalls": 2
+  },
+  {
+    "route": "/recruiter",
+    "status": 200,
+    "elapsedMs": 289,
+    "selectCalls": 5
+  },
+  {
+    "route": "/journey",
+    "status": 200,
+    "elapsedMs": 136,
+    "selectCalls": 2
+  },
+  {
+    "route": "/about",
+    "status": 200,
+    "elapsedMs": 163,
+    "selectCalls": 2
+  },
+  {
+    "route": "/admin/login",
+    "status": 200,
+    "elapsedMs": 49,
+    "selectCalls": 0
+  }
+]

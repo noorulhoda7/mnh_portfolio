@@ -5,8 +5,8 @@ import {
   TextLink,
 } from "@/components/ui/primitives";
 import { pageMetadata } from "@/config/metadata";
-import { ventures } from "@/content/professional";
-import { projects } from "@/features/projects/catalog";
+import { ventures as fixtureVentures } from "@/content/professional";
+import { publishedSection, readProjects } from "@/features/cms/public-content";
 import { TypographicCover } from "@/features/projects/cover";
 import {
   ProfessionalLedger,
@@ -17,7 +17,11 @@ const description =
   "Vekrion Technology, Sajdah and Shifting Wallah, from the owner’s motivations to each venture’s current status.";
 export const metadata = pageMetadata("Ventures", description, "/ventures");
 
-export default function Ventures() {
+export default async function Ventures() {
+  const [projects, ventures] = await Promise.all([
+    readProjects(),
+    publishedSection("VENTURES", fixtureVentures),
+  ]);
   return (
     <Container className="page">
       <SectionHeading eyebrow="Entrepreneurial work" title="Ventures">
@@ -25,7 +29,8 @@ export default function Ventures() {
       </SectionHeading>
       <ProfessionalLedger>
         {ventures.map(({ slug, focus, motivation, objective }) => {
-          const project = projects.find((entry) => entry.slug === slug)!;
+          const project = projects.find((entry) => entry.slug === slug);
+          if (!project) return null;
           return (
             <article className="professional-split venture-record" key={slug}>
               <TypographicCover project={project} />

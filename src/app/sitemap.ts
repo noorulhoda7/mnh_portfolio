@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { siteEnv } from "@/config/env";
 import { sections } from "@/config/routes";
-import { projects } from "@/features/projects/catalog";
+import { readProjects } from "@/features/cms/public-content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { origin, indexable } = siteEnv;
   if (!indexable || !origin) return [];
+  const projects = await readProjects();
   const paths = [
     "/",
     "/projects",

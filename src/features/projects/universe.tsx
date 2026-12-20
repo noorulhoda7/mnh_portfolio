@@ -2,9 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Monogram } from "@/components/brand/mark";
 import { TextLink } from "@/components/ui/primitives";
-import { projects, projectGroups } from "./catalog";
+import { type Project, projectGroups } from "./catalog";
 
-export function ProjectUniverse() {
+export function ProjectUniverse({
+  projects,
+}: {
+  projects: readonly Project[];
+}) {
   return (
     <section className="universe" aria-labelledby="universe-title">
       <h2 id="universe-title" className="sr-only">

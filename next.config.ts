@@ -22,7 +22,18 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   devIndicators: false,
   poweredByHeader: false,
+  // Finish metadata before streaming so an unknown or unpublished case can send 404.
+  htmlLimitedBots: /.*/,
+  ...(process.env.MNH_WORKER_BUILD === "1" && {
+    turbopack: {
+      resolveAlias: {
+        "@/generated/prisma/client": "./src/generated/prisma-workerd/client.ts",
+      },
+    },
+  }),
   env: {
+    MNH_PUBLISHED_CONTENT:
+      process.env.CMS_PUBLISHED_CONTENT === "true" ? "1" : "0",
     MNH_PROFESSIONAL_PORTRAIT: hasPortrait("professional"),
     MNH_CASUAL_PORTRAIT: hasPortrait("casual"),
   },
@@ -47,7 +58,10 @@ const config: NextConfig = {
       },
       {
         source: "/admin/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
       },
     ];
   },

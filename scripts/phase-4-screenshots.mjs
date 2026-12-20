@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 const require = createRequire(import.meta.url);
 const sharp = createRequire(require.resolve("next/package.json"))("sharp");
-const directory = "artifacts/phase-4";
+const directory = process.env.MNH_SCREENSHOT_DIR ?? "artifacts/phase-4";
 const origin = process.env.MNH_PREVIEW_URL ?? "http://127.0.0.1:3213";
 
 async function capture(

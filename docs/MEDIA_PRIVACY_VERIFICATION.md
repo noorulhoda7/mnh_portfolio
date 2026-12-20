@@ -1,0 +1,9 @@
+# Media privacy verification
+
+Portrait and certificate uploads use the existing private PostgreSQL storage. A revision links to each selected asset with a foreign key. The public endpoint checks the current published revision and the asset category before returning any bytes. Drafts and superseded revisions have no public URL access. Private preview uses the authenticated admin download endpoint. Both endpoints use no-store and MIME-sniffing protection. PDFs download as attachments.
+
+Use a fresh migrated and seeded loopback database named `mnh_test` and a published-content build. Run `npx tsx scripts/verify-editorial-media.ts` with the preview origin and database URL in the local environment. The test uses synthetic PNG and PDF fixtures and verifies public 404 before publication, private 401 without a session, published page links and correct MIME, and public 404 after the previous revision is restored. It exercises the real HTTP delivery routes. It changes revision pointers directly in the disposable database.
+
+To replace an asset, upload a new private file, choose it in the editor, save and preview the draft, and explicitly publish. The former asset remains private and can be restored through its revision. Deletion of referenced assets is blocked, including references from historical revisions. Unreferenced private bytes can be deleted while retaining the audit record. Select portraits only after recording consent, and review each PDF for sensitive identifiers before publication.
+
+Uploads accept PNG and PDF within the existing 800 KB limit. PNG ancillary metadata is stripped, and syntax, dimensions and checksums are checked. PDF header and trailer checks are format checks. Published bytes already downloaded or independently copied cannot be recalled. Hosted storage, provider delivery and remote cache purges await owner authorization.

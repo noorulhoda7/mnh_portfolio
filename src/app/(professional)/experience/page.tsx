@@ -1,6 +1,7 @@
 import { Container, SectionHeading } from "@/components/ui/primitives";
 import { pageMetadata } from "@/config/metadata";
-import { projects } from "@/features/projects/catalog";
+import { readProjects } from "@/features/cms/public-content";
+import { PublishedAchievements } from "@/features/professional/achievements";
 import {
   EducationRecord,
   EmploymentRecord,
@@ -18,7 +19,8 @@ const projectExperience = [
   "vekrion-technology",
 ];
 
-export default function Experience() {
+export default async function Experience() {
+  const projects = await readProjects();
   return (
     <Container className="page">
       <SectionHeading eyebrow="Professional profile" title="Experience">
@@ -35,7 +37,8 @@ export default function Experience() {
           <h2>Project experience</h2>
           <div className="professional-stack">
             {projectExperience.map((slug) => {
-              const project = projects.find((entry) => entry.slug === slug)!;
+              const project = projects.find((entry) => entry.slug === slug);
+              if (!project) return null;
               return (
                 <article key={slug}>
                   <h3>{project.title}</h3>
@@ -56,6 +59,7 @@ export default function Experience() {
           </div>
         </section>
       </ProfessionalLedger>
+      <PublishedAchievements />
       <div className="professional-links">
         <ProfessionalLink href="/skills">
           Skills and capabilities

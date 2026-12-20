@@ -1,0 +1,56 @@
+[
+  {
+    "name": "home",
+    "cache": "cold",
+    "duration": 329,
+    "documentTransfer": 13627,
+    "requests": 16,
+    "resourceTransfer": 411050,
+    "zeroTransferCount": 0
+  },
+  {
+    "name": "home",
+    "cache": "warm",
+    "duration": 285.90000000596046,
+    "documentTransfer": 13627,
+    "requests": 16,
+    "resourceTransfer": 861,
+    "zeroTransferCount": 14
+  },
+  {
+    "name": "projects",
+    "cache": "cold",
+    "duration": 235,
+    "documentTransfer": 9355,
+    "requests": 15,
+    "resourceTransfer": 311771,
+    "zeroTransferCount": 0
+  },
+  {
+    "name": "projects",
+    "cache": "warm",
+    "duration": 190.20000000298023,
+    "documentTransfer": 9355,
+    "requests": 15,
+    "resourceTransfer": 561,
+    "zeroTransferCount": 14
+  },
+  {
+    "name": "petbasket",
+    "cache": "cold",
+    "duration": 229.70000000298023,
+    "documentTransfer": 7038,
+    "requests": 15,
+    "resourceTransfer": 311771,
+    "zeroTransferCount": 0
+  },
+  {
+    "name": "petbasket",
+    "cache": "warm",
+    "duration": 195.09999999403954,
+    "documentTransfer": 7038,
+    "requests": 15,
+    "resourceTransfer": 561,
+    "zeroTransferCount": 14
+  }
+]

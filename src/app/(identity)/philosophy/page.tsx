@@ -1,5 +1,9 @@
 import { Container } from "@/components/ui/primitives";
-import { inspirations, philosophy } from "@/content/personal";
+import {
+  inspirations as fixtureInspirations,
+  philosophy as fixturePhilosophy,
+} from "@/content/personal";
+import { publishedSection } from "@/features/cms/public-content";
 import {
   EditorialHeader,
   IdentityData,
@@ -12,7 +16,14 @@ const description =
   "The principles and personal inspirations behind Mohammad Noorul Hoda’s approach to learning, entrepreneurship, leadership and humanity.";
 export const metadata = identityMetadata(title, description, "/philosophy");
 
-export default function Philosophy() {
+export default async function Philosophy() {
+  const { inspirations, passages: philosophy } = await publishedSection(
+    "PHILOSOPHY",
+    {
+      inspirations: fixtureInspirations,
+      passages: fixturePhilosophy,
+    },
+  );
   return (
     <>
       <IdentityData

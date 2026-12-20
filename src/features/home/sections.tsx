@@ -3,15 +3,20 @@ import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container, TextLink } from "@/components/ui/primitives";
 import { Monogram } from "@/components/brand/mark";
-import { contactLinks, owner } from "@/content/owner";
+import { contactLinks as fixtureContactLinks, owner } from "@/content/owner";
+import {
+  publishedPortrait,
+  publishedSection,
+  readProjects,
+} from "@/features/cms/public-content";
 import { Portrait } from "./portrait";
 import {
-  capabilities,
-  dimensions,
-  interests,
-  pathways,
-  selectedWork,
-  values,
+  capabilities as fixtureCapabilities,
+  dimensions as fixtureDimensions,
+  interests as fixtureInterests,
+  pathways as fixturePathways,
+  selectedWork as fixtureSelectedWork,
+  values as fixtureValues,
 } from "./content";
 
 function InlineArrow() {
@@ -35,7 +40,19 @@ function Heading({
   );
 }
 
-export function Hero() {
+export async function Hero() {
+  const [profile, homepage, contacts, portrait] = await Promise.all([
+    publishedSection("PROFILE", {
+      name: owner.name,
+      hometown: owner.hometown,
+      statement: owner.statement,
+    }),
+    publishedSection("HOMEPAGE", { introduction: undefined }),
+    publishedSection("SOCIAL_LINKS", fixtureContactLinks),
+    publishedPortrait("professional"),
+  ]);
+  const linkedIn = contacts.find(({ label }) => label === "LinkedIn");
+  const github = contacts.find(({ label }) => label === "GitHub");
   return (
     <section className="signature-hero" aria-labelledby="home-title">
       <Container className="hero-editorial">
@@ -43,15 +60,20 @@ export function Hero() {
           <p className="eyebrow">
             <span className="signature-dot" /> Beyond Conventional
           </p>
-          <h1 id="home-title">{owner.name}</h1>
+          <h1 id="home-title">{profile.name}</h1>
           <p className="hero-manifesto">
-            <span>Small-town roots.</span> <span>Global ambitions.</span>{" "}
-            <em>Humanity at heart.</em>
+            {profile.statement === owner.statement ? (
+              <>
+                <span>Small-town roots.</span> <span>Global ambitions.</span>{" "}
+                <em>Humanity at heart.</em>
+              </>
+            ) : (
+              <span>{profile.statement}</span>
+            )}
           </p>
           <p className="hero-intro">
-            Engineer, entrepreneur, independent thinker, problem solver and
-            lifelong learner. I’m exploring what technology and business can do
-            for people.
+            {homepage.introduction ??
+              "Engineer, entrepreneur, independent thinker, problem solver and lifelong learner. I’m exploring what technology and business can do for people."}
           </p>
           <div className="actions">
             <a href="#my-world" className="button">
@@ -65,18 +87,23 @@ export function Hero() {
             <Link prefetch={false} href="/recruiter">
               Recruiter information
             </Link>
-            <TextLink href={owner.links.LinkedIn}>
-              LinkedIn <InlineArrow />
-            </TextLink>
-            <TextLink href={owner.links.GitHub}>
-              GitHub <InlineArrow />
-            </TextLink>
+            {linkedIn && (
+              <TextLink href={linkedIn.href}>
+                LinkedIn <InlineArrow />
+              </TextLink>
+            )}
+            {github && (
+              <TextLink href={github.href}>
+                GitHub <InlineArrow />
+              </TextLink>
+            )}
           </div>
         </div>
         <figure className="hero-portrait">
           <div className="portrait-mat">
             <Portrait
               kind="professional"
+              published={portrait}
               available={process.env.MNH_PROFESSIONAL_PORTRAIT === "true"}
             />
             <span className="portrait-registration" aria-hidden="true">
@@ -85,7 +112,8 @@ export function Hero() {
           </div>
           <figcaption>
             <span>
-              <MapPin size={15} aria-hidden="true" /> {owner.hometown}
+              <MapPin size={15} aria-hidden="true" />{" "}
+              {portrait?.caption ?? profile.hometown}
             </span>
           </figcaption>
         </figure>
@@ -94,7 +122,10 @@ export function Hero() {
   );
 }
 
-export function Dimensions() {
+export async function Dimensions() {
+  const { dimensions } = await publishedSection("HOMEPAGE", {
+    dimensions: fixtureDimensions,
+  });
   return (
     <section
       className="editorial-section"
@@ -130,7 +161,24 @@ export function Dimensions() {
   );
 }
 
-export function SelectedWork() {
+export async function SelectedWork() {
+  const [{ selectedWork: selection }, projects] = await Promise.all([
+    publishedSection("HOMEPAGE", { selectedWork: fixtureSelectedWork }),
+    readProjects(),
+  ]);
+  const selectedWork = selection.flatMap((entry) => {
+    const project = projects.find((candidate) => candidate.slug === entry.slug);
+    return project && project.featured !== false
+      ? [
+          {
+            ...project,
+            category: entry.category,
+            summary: entry.summary,
+            technology: "technology" in entry ? entry.technology : undefined,
+          },
+        ]
+      : [];
+  });
   return (
     <section
       className="editorial-section work-section"
@@ -152,9 +200,16 @@ export function SelectedWork() {
                 className="project-cover"
                 data-project={project.slug}
                 aria-hidden="true"
+                style={
+                  project.palette && {
+                    background: project.palette.background,
+                    color: project.palette.foreground,
+                    borderInlineStartColor: project.palette.accent,
+                  }
+                }
               >
                 <span>{project.category}</span>
-                <strong>{project.title}</strong>
+                <strong>{project.coverText ?? project.title}</strong>
               </div>
               <div className="work-details">
                 <p className="sr-only">{project.category}</p>
@@ -167,7 +222,7 @@ export function SelectedWork() {
                 <p>{project.summary}</p>
                 <p className="work-status">
                   <span className="signature-dot" /> {project.status}
-                  {"technology" in project && " · " + project.technology}
+                  {project.technology && " · " + project.technology}
                 </p>
                 {project.url && (
                   <TextLink href={project.url}>
@@ -255,7 +310,12 @@ export function JourneyAndVenture() {
   );
 }
 
-export function CapabilitiesAndInterests() {
+export async function CapabilitiesAndInterests() {
+  const portrait = await publishedPortrait("casual");
+  const { capabilities, interests } = await publishedSection("HOMEPAGE", {
+    capabilities: fixtureCapabilities,
+    interests: fixtureInterests,
+  });
   return (
     <>
       <section
@@ -291,6 +351,7 @@ export function CapabilitiesAndInterests() {
           <figure className="interests-image">
             <Portrait
               kind="casual"
+              published={portrait}
               available={process.env.MNH_CASUAL_PORTRAIT === "true"}
             />
           </figure>
@@ -314,7 +375,11 @@ export function CapabilitiesAndInterests() {
   );
 }
 
-export function PurposeAndPathways() {
+export async function PurposeAndPathways() {
+  const { values, pathways } = await publishedSection("HOMEPAGE", {
+    values: fixtureValues,
+    pathways: fixturePathways,
+  });
   return (
     <>
       <section className="purpose-section" aria-labelledby="purpose-title">
@@ -365,7 +430,11 @@ export function PurposeAndPathways() {
   );
 }
 
-export function Contact() {
+export async function Contact() {
+  const contactLinks = await publishedSection(
+    "SOCIAL_LINKS",
+    fixtureContactLinks,
+  );
   return (
     <section
       className="contact-chapter"

@@ -8,26 +8,30 @@ import {
 import { pageMetadata } from "@/config/metadata";
 import { siteEnv } from "@/config/env";
 import { internship } from "@/content/personal";
-import { projectGroups, projects } from "@/features/projects/catalog";
+import { projectGroups } from "@/features/projects/catalog";
+import { readProjects } from "@/features/cms/public-content";
 import { TypographicCover } from "@/features/projects/cover";
 import { ProfessionalLink } from "@/features/professional/editorial";
 
 type Props = { params: Promise<{ slug: string }> };
-export const dynamicParams = false;
+// New and unpublished slugs must reflect their current state on the first request.
+export const dynamic = "force-dynamic";
 
-export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
-}
-
-function resolveProject(slug: string) {
+async function resolveProject(slug: string) {
+  const projects = await readProjects();
   const project = projects.find((entry) => entry.slug === slug);
   if (!project) notFound();
-  return project;
+  return { project, projects };
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { title, role, slug, research } = resolveProject((await params).slug);
-  return pageMetadata(title, research?.summary ?? role, "/projects/" + slug);
+  const { project } = await resolveProject((await params).slug);
+  const { title, role, slug, research, seoTitle, seoDescription } = project;
+  return pageMetadata(
+    seoTitle ?? title,
+    seoDescription ?? research?.summary ?? role,
+    "/projects/" + slug,
+  );
 }
 
 const objectives: Readonly<Record<string, string | undefined>> = {
@@ -47,10 +51,10 @@ const objectives: Readonly<Record<string, string | undefined>> = {
 };
 
 export default async function CaseStudy({ params }: Props) {
-  const project = resolveProject((await params).slug);
+  const { project, projects } = await resolveProject((await params).slug);
   const { title, slug, role, status, description, url, research, group } =
     project;
-  const objective = objectives[slug];
+  const objective = project.businessObjectives ?? objectives[slug];
   const related = projects
     .filter((candidate) => candidate.group === group && candidate.slug !== slug)
     .slice(0, 3);
@@ -141,6 +145,19 @@ export default async function CaseStudy({ params }: Props) {
               </ul>
             </section>
           ) : null}
+          {[
+            ["Development approach", project.developmentApproach],
+            ["Challenges and solutions", project.challenges],
+            ["Learning outcomes", project.learningOutcomes],
+          ].map(
+            ([heading, body]) =>
+              body && (
+                <section key={heading}>
+                  <h2>{heading}</h2>
+                  <p>{body}</p>
+                </section>
+              ),
+          )}
         </div>
       </div>
       {related.length > 0 && (

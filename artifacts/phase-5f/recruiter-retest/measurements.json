@@ -1,0 +1,914 @@
+{
+  "origin": "http://127.0.0.1:3213/",
+  "node": "v24.19.0",
+  "startedAt": "2026-12-11T06:23:26.203Z",
+  "config": {
+    "repetitions": 5,
+    "cleanContextPerRun": true,
+    "throttling": "simulate",
+    "recoveryMs": 750
+  },
+  "runs": [
+    {
+      "key": "recruiter-mobile-1",
+      "name": "recruiter",
+      "preset": "mobile",
+      "trial": 1,
+      "startedAt": "2026-12-11T06:23:27.010Z",
+      "freeMemory": 1260486656,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 153,
+      "scores": {
+        "performance": 63,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 67
+      },
+      "metrics": {
+        "lcp": 1501.8209,
+        "cls": 0.0001271726778544055,
+        "tbt": 4468.5,
+        "fcp": 1501.8209,
+        "speedIndex": 6771.843681587636,
+        "scriptExecution": 2910.199999999993,
+        "mainThread": 8896.29999999999
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 3224.580000000001
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 2743.283999999993
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 1991.4119999999964
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 480.76
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 253.31200000000004
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 202.95200000000003
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "total": 4785.092000000001,
+          "scripting": 46.152,
+          "scriptParseCompile": 91.30000000000001
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 2720.2639999999933,
+          "scripting": 2581.067999999993,
+          "scriptParseCompile": 56.972
+        },
+        {
+          "url": "Unattributable",
+          "total": 1069.5439999999962,
+          "scripting": 30.959999999999997,
+          "scriptParseCompile": 0
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "total": 136.452,
+          "scripting": 2.3760000000000003,
+          "scriptParseCompile": 30.695999999999998
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "total": 71.36400000000002,
+          "scripting": 69.52800000000002,
+          "scriptParseCompile": 1.1480000000000001
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3lryqi6rt-p6q.css",
+          "total": 54.664,
+          "scripting": 0,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 1639,
+          "startTime": 4061.8208999999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 1366.9999999999998,
+          "startTime": 1877.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 705,
+          "startTime": 3244.8208999999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 553,
+          "startTime": 6539.8209
+        },
+        {
+          "url": "Unattributable",
+          "duration": 485,
+          "startTime": 770.8208999999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 448,
+          "startTime": 1336.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 319,
+          "startTime": 5700.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "duration": 95,
+          "startTime": 6019.8209
+        },
+        {
+          "url": "Unattributable",
+          "duration": 95,
+          "startTime": 6168.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 87,
+          "startTime": 6263.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "duration": 71,
+          "startTime": 3949.8208999999997
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3lryqi6rt-p6q.css",
+          "duration": 55,
+          "startTime": 1281.8209
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 54,
+          "startTime": 6114.8209
+        },
+        {
+          "url": "Unattributable",
+          "duration": 52,
+          "startTime": 7166.8209
+        },
+        {
+          "url": "Unattributable",
+          "duration": 51,
+          "startTime": 6350.8209
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8150
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154979
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9381
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "transferSize": 5281,
+          "resourceSize": 11776
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "recruiter-mobile-2",
+      "name": "recruiter",
+      "preset": "mobile",
+      "trial": 2,
+      "startedAt": "2026-12-11T06:23:59.357Z",
+      "freeMemory": 1332150272,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 1604,
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 67
+      },
+      "metrics": {
+        "lcp": 763.2772,
+        "cls": 0.0001271726778544055,
+        "tbt": 275,
+        "fcp": 763.2772,
+        "speedIndex": 793.1148098843433,
+        "scriptExecution": 374.4160000000006,
+        "mainThread": 1174.828000000001
+      },
+      "mainThread": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 389.76800000000094
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 307.59999999999997
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 265.77200000000016
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 156.612
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 37.848
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 17.227999999999998
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "total": 526.1640000000001,
+          "scripting": 10.627999999999997,
+          "scriptParseCompile": 6.296
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 375.11200000000065,
+          "scripting": 334.9640000000007,
+          "scriptParseCompile": 10.352
+        },
+        {
+          "url": "Unattributable",
+          "total": 202.5480000000001,
+          "scripting": 12.176,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 225,
+          "startTime": 2910.915799999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 150,
+          "startTime": 793.6386
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 143,
+          "startTime": 650.6386
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8150
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154979
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9381
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "transferSize": 5281,
+          "resourceSize": 11776
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "recruiter-mobile-3",
+      "name": "recruiter",
+      "preset": "mobile",
+      "trial": 3,
+      "startedAt": "2026-12-11T06:24:09.000Z",
+      "freeMemory": 2786930688,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2365,
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 67
+      },
+      "metrics": {
+        "lcp": 766.2722000000001,
+        "cls": 0.0001271726778544055,
+        "tbt": 259.86390000000006,
+        "fcp": 766.2722000000001,
+        "speedIndex": 827.6963700019444,
+        "scriptExecution": 295.3519999999999,
+        "mainThread": 1081.596000000001
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 380.064
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 301.21999999999986
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 294.6920000000008
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 62.94000000000001
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 24.967999999999993
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 17.712
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "total": 489.66,
+          "scripting": 10.783999999999995,
+          "scriptParseCompile": 4.787999999999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 285.6479999999999,
+          "scripting": 261.3039999999999,
+          "scriptParseCompile": 9.200000000000001
+        },
+        {
+          "url": "Unattributable",
+          "total": 263.9119999999994,
+          "scripting": 9.276,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 185,
+          "startTime": 3024.4082999999996
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 180.0000000000001,
+          "startTime": 755.1361
+        },
+        {
+          "url": "Unattributable",
+          "duration": 103,
+          "startTime": 650.1361
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 56,
+          "startTime": 935.1361000000002
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8150
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154979
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9381
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "transferSize": 5281,
+          "resourceSize": 11776
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "recruiter-mobile-4",
+      "name": "recruiter",
+      "preset": "mobile",
+      "trial": 4,
+      "startedAt": "2026-12-11T06:24:18.182Z",
+      "freeMemory": 2714406912,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2401.5,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 67
+      },
+      "metrics": {
+        "lcp": 768.7720999999999,
+        "cls": 0.0001271726778544055,
+        "tbt": 109,
+        "fcp": 768.7720999999999,
+        "speedIndex": 793.7685420038234,
+        "scriptExecution": 257.9599999999992,
+        "mainThread": 867.4199999999992
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 274.7920000000001
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 267.27999999999895
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 211.87600000000018
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 67.55199999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 31.131999999999998
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 14.788
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "total": 389.5200000000001,
+          "scripting": 12.348,
+          "scriptParseCompile": 6.231999999999999
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 243.35199999999918,
+          "scripting": 220.0679999999992,
+          "scriptParseCompile": 8.612
+        },
+        {
+          "url": "Unattributable",
+          "total": 180.0080000000001,
+          "scripting": 10.700000000000001,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 150,
+          "startTime": 2929.1581499999998
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 126.99999999999989,
+          "startTime": 664.38605
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 59,
+          "startTime": 791.3860499999998
+        },
+        {
+          "url": "Unattributable",
+          "duration": 51,
+          "startTime": 609.38605
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8150
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154979
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9381
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "transferSize": 5281,
+          "resourceSize": 11776
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "key": "recruiter-mobile-5",
+      "name": "recruiter",
+      "preset": "mobile",
+      "trial": 5,
+      "startedAt": "2026-12-11T06:24:27.617Z",
+      "freeMemory": 2687606784,
+      "totalMemory": 12540309504,
+      "lighthouse": "13.7.0",
+      "benchmarkIndex": 2408,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63,
+        "agentic-browsing": 67
+      },
+      "metrics": {
+        "lcp": 766.4622999999999,
+        "cls": 0.0001271726778544055,
+        "tbt": 112.76885000000004,
+        "fcp": 766.4622999999999,
+        "speedIndex": 766.4622999999999,
+        "scriptExecution": 279.4479999999995,
+        "mainThread": 925.6640000000001
+      },
+      "mainThread": [
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 332.82000000000005
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 279.0999999999997
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 202.28400000000045
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 63.34399999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 24.667999999999992
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 23.447999999999997
+        }
+      ],
+      "scriptBreakdown": [
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "total": 450.85200000000003,
+          "scripting": 11.403999999999998,
+          "scriptParseCompile": 7.084
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "total": 264.2439999999996,
+          "scripting": 241.04399999999956,
+          "scriptParseCompile": 7.308
+        },
+        {
+          "url": "Unattributable",
+          "total": 165.43200000000044,
+          "scripting": 12.608,
+          "scriptParseCompile": 0
+        }
+      ],
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "duration": 158,
+          "startTime": 2874.6934499999998
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 154,
+          "startTime": 611.23115
+        },
+        {
+          "url": "http://127.0.0.1:3213/recruiter",
+          "duration": 56,
+          "startTime": 765.23115
+        }
+      ],
+      "transfer": {
+        "Document": {
+          "count": 1,
+          "bytes": 8150
+        },
+        "Script": {
+          "count": 8,
+          "bytes": 154979
+        },
+        "Stylesheet": {
+          "count": 2,
+          "bytes": 9381
+        },
+        "Font": {
+          "count": 4,
+          "bytes": 151644
+        },
+        "Image": {
+          "count": 0,
+          "bytes": 0
+        }
+      },
+      "requestCount": 16,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1oyrxi90x4jw8.js",
+          "transferSize": 2698,
+          "resourceSize": 5573
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "transferSize": 8354,
+          "resourceSize": 28724
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2kditb2q_1a8m.js",
+          "transferSize": 48220,
+          "resourceSize": 170912
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/1gyf99v0xm-hn.js",
+          "transferSize": 72910,
+          "resourceSize": 229321
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/turbopack-27u243h3tbor7.js",
+          "transferSize": 5281,
+          "resourceSize": 11776
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/031utvqkbctig.js",
+          "transferSize": 6179,
+          "resourceSize": 18897
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/2m2gv52w0iu17.js",
+          "transferSize": 10028,
+          "resourceSize": 25020
+        },
+        {
+          "url": "http://127.0.0.1:3213/_next/static/chunks/3_003a-al9kbc.js",
+          "transferSize": 1309,
+          "resourceSize": 689
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "invalid": [],
+  "traceSamples": {},
+  "browser": "Chrome/159.0.8154.6"
+}

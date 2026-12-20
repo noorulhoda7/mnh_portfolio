@@ -1,12 +1,13 @@
 import { Container } from "@/components/ui/primitives";
+import { publishedSection } from "@/features/cms/public-content";
 import { owner } from "@/content/owner";
 import {
-  ambitions,
+  ambitions as fixtureAmbitions,
   approvedPortraits,
-  biography,
-  education,
-  traits,
-  values,
+  biography as fixtureBiography,
+  education as fixtureEducation,
+  traits as fixtureTraits,
+  values as fixtureValues,
 } from "@/content/personal";
 import {
   EditorialHeader,
@@ -22,7 +23,21 @@ const description =
   "Meet Mohammad Noorul Hoda, an engineer and entrepreneur from Saharsa, Bihar, and learn about his education, values and ambitions.";
 export const metadata = identityMetadata(title, description, "/about");
 
-export default function About() {
+export default async function About() {
+  const [profile, education, philosophy] = await Promise.all([
+    publishedSection("PROFILE", {
+      name: owner.name,
+      hometown: owner.hometown,
+      headline: owner.identity,
+      biography: fixtureBiography,
+      traits: fixtureTraits,
+      ambitions: fixtureAmbitions,
+    }),
+    publishedSection("EDUCATION", fixtureEducation),
+    publishedSection("PHILOSOPHY", { values: fixtureValues }),
+  ]);
+  const { biography, traits, ambitions } = profile;
+  const { values } = philosophy;
   return (
     <>
       <IdentityData
@@ -32,13 +47,13 @@ export default function About() {
         profile
       />
       <Container className="identity-hero profile-hero">
-        <EditorialHeader label="About me" title={owner.name}>
+        <EditorialHeader label="About me" title={profile.name}>
           <p>{biography.introduction}</p>
           <EditorialLink href="/journey">Follow my journey</EditorialLink>
         </EditorialHeader>
         <PortraitPlate
           kind={approvedPortraits.about}
-          caption={owner.hometown}
+          caption={profile.hometown}
         />
       </Container>
       <section className="identity-band" aria-labelledby="background-title">
@@ -56,7 +71,7 @@ export default function About() {
         <section aria-labelledby="mindset-title">
           <h2 id="mindset-title">The way I think.</h2>
           <p className="identity-lede">
-            {owner.identity}. I’m drawn to practical problems and to questions
+            {profile.headline}. I’m drawn to practical problems and to questions
             that benefit from more than one point of view.
           </p>
           <ul className="identity-tags">

@@ -6,6 +6,7 @@ import { pageMetadata } from "@/config/metadata";
 import { siteEnv } from "@/config/env";
 import { owner } from "@/content/owner";
 import { Portrait } from "@/features/home/portrait";
+import { publishedPortrait } from "@/features/cms/public-content";
 import type { PortraitKind } from "@/features/home/media";
 
 export function identityMetadata(
@@ -73,7 +74,7 @@ export function EditorialLink({
   );
 }
 
-export function PortraitPlate({
+export async function PortraitPlate({
   kind,
   caption,
 }: {
@@ -84,10 +85,11 @@ export function PortraitPlate({
     kind === "professional"
       ? process.env.MNH_PROFESSIONAL_PORTRAIT === "true"
       : process.env.MNH_CASUAL_PORTRAIT === "true";
+  const portrait = await publishedPortrait(kind);
   return (
     <figure className="identity-portrait">
-      <Portrait kind={kind} available={available} />
-      <figcaption>{caption}</figcaption>
+      <Portrait kind={kind} available={available} published={portrait} />
+      <figcaption>{portrait?.caption ?? caption}</figcaption>
     </figure>
   );
 }
