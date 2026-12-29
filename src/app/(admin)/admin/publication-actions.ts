@@ -8,7 +8,7 @@ import { withDatabase } from "@/features/cms/database";
 import { editorialMedia } from "@/features/cms/editorial-media";
 import {
   requireAdmin,
-  requireLocalAdminConfig,
+  requireAdminConfig,
   sameOrigin,
 } from "@/features/cms/local-auth";
 
@@ -47,7 +47,7 @@ export async function updatePublication(
   revisionId: string | null,
   fields: FormData,
 ) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   const validated = targetSchema.safeParse(target);
   if (
     !validated.success ||

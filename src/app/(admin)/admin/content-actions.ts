@@ -8,7 +8,7 @@ import { withDatabase } from "@/features/cms/database";
 import { editorialMedia } from "@/features/cms/editorial-media";
 import {
   requireAdmin,
-  requireLocalAdminConfig,
+  requireAdminConfig,
   sameOrigin,
 } from "@/features/cms/local-auth";
 import type { ContentDomain } from "@/generated/prisma/enums";
@@ -26,7 +26,7 @@ export async function saveEditorialDraft(
   expectedRevision: string | null,
   form: FormData,
 ) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   const path = "/admin/" + module;
   const section = editorialSections[module];
   if (
@@ -103,7 +103,7 @@ export async function saveProjectDraft(
   expectedRevision: string | null,
   form: FormData,
 ) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin/projects");
   const session = await requireAdmin(config);
   let target = slug;

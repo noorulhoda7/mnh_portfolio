@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { Container, TextLink } from "@/components/ui/primitives";
 import { Monogram } from "@/components/brand/mark";
 import { contactLinks as fixtureContactLinks, owner } from "@/content/owner";
+import type { Project } from "@/features/projects/catalog";
 import {
   publishedPortrait,
   publishedSection,
-  readProjects,
 } from "@/features/cms/public-content";
 import { Portrait } from "./portrait";
 import {
@@ -161,10 +161,14 @@ export async function Dimensions() {
   );
 }
 
-export async function SelectedWork() {
+export async function SelectedWork({
+  projects: projectRead,
+}: {
+  projects: Promise<readonly Project[]>;
+}) {
   const [{ selectedWork: selection }, projects] = await Promise.all([
     publishedSection("HOMEPAGE", { selectedWork: fixtureSelectedWork }),
-    readProjects(),
+    projectRead,
   ]);
   const selectedWork = selection.flatMap((entry) => {
     const project = projects.find((candidate) => candidate.slug === entry.slug);

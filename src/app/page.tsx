@@ -2,6 +2,7 @@ import { contactLinks, owner } from "@/content/owner";
 import {
   optionalPublishedSection,
   publishedSection,
+  readProjects,
 } from "@/features/cms/public-content";
 import { siteEnv } from "@/config/env";
 import { pageMetadata } from "@/config/metadata";
@@ -23,7 +24,6 @@ const defaultMetadata = {
     title,
     "Meet Mohammad Noorul Hoda, an engineer and entrepreneur from Saharsa, Bihar. Explore his work, Vekrion Technology and the ideas that shape his journey.",
     "/",
-    false,
   ),
   title: { absolute: title },
 };
@@ -34,12 +34,29 @@ export async function generateMetadata() {
   const profile = await optionalPublishedSection("PROFILE");
   const heading = (profile?.name ?? owner.name) + " | " + settings.title;
   return {
-    ...pageMetadata(heading, settings.description, "/", false),
+    ...pageMetadata(heading, settings.description, "/"),
     title: { absolute: heading },
   };
 }
 
 export default async function Home() {
+  // Start the project read alongside the CMS sections used by the hero.
+  const projects = readProjects();
+  return (
+    <div className="homepage">
+      <PersonStructuredData />
+      <Hero />
+      <Dimensions />
+      <SelectedWork projects={projects} />
+      <JourneyAndVenture />
+      <CapabilitiesAndInterests />
+      <PurposeAndPathways />
+      <Contact />
+    </div>
+  );
+}
+
+async function PersonStructuredData() {
   const [profile, links] = await Promise.all([
     publishedSection("PROFILE", { name: owner.name, hometown: owner.hometown }),
     publishedSection("SOCIAL_LINKS", contactLinks),
@@ -56,20 +73,11 @@ export default async function Home() {
   };
 
   return (
-    <div className="homepage">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(person).replace(/</g, "\\u003c"),
-        }}
-      />
-      <Hero />
-      <Dimensions />
-      <SelectedWork />
-      <JourneyAndVenture />
-      <CapabilitiesAndInterests />
-      <PurposeAndPathways />
-      <Contact />
-    </div>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+      }}
+    />
   );
 }

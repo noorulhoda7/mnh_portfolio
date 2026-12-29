@@ -16,20 +16,36 @@ async function databaseUrl() {
   return value;
 }
 
+function queryPublished<T>(url: string) {
+  return async (query: TemplateStringsArray): Promise<T[]> => {
+    if (process.env.CMS_NEON_HTTP_READS === "true") {
+      try {
+        const { neon } = await import("@neondatabase/serverless");
+        const sql = neon(url, {
+          fetchOptions: {
+            cache: "no-store",
+            signal: AbortSignal.timeout(3000),
+          },
+        });
+        return (await sql(query)) as T[];
+      } catch {
+        // Keep the established database path available if HTTPS reads fail.
+      }
+    }
+    return withDatabase(url, (db) => db.$queryRaw<T[]>(query));
+  };
+}
+
 // React deduplicates repeated calls within a render. Published reads deliberately
 // bypass shared caches until an invalidation strategy is qualified on Workerd.
 const readDatabaseProjects = cache(async () => {
   const url = await databaseUrl();
   try {
-    const rows = await withDatabase(
-      url,
-      (db) =>
-        db.$queryRaw<{ slug: string; content: unknown }[]>`
-        SELECT p.slug, r.content FROM "Project" p JOIN "ProjectRevision" r
-          ON r.id = p."publishedId" AND r."projectId" = p.id
-        WHERE p.status = 'PUBLISHED' ORDER BY p.position, p.slug
-      `,
-    );
+    const rows = await queryPublished<{ slug: string; content: unknown }>(url)`
+      SELECT p.slug, r.content FROM "Project" p JOIN "ProjectRevision" r
+        ON r.id = p."publishedId" AND r."projectId" = p.id
+      WHERE p.status = 'PUBLISHED' ORDER BY p.position, p.slug
+    `;
     return rows.map(
       ({ slug, content }) =>
         ({ ...projectContent.parse(content), slug }) as Project,
@@ -47,15 +63,11 @@ type Domain = keyof typeof sectionSchemas;
 const readSections = cache(async () => {
   const url = await databaseUrl();
   try {
-    return await withDatabase(
-      url,
-      (db) =>
-        db.$queryRaw<{ domain: Domain; payload: unknown }[]>`
-        SELECT e.domain, r.payload FROM "ContentEntry" e JOIN "ContentRevision" r
-          ON r.id = e."publishedId" AND r."entryId" = e.id
-        WHERE e.key = 'main' AND e.status = 'PUBLISHED'
-      `,
-    );
+    return await queryPublished<{ domain: Domain; payload: unknown }>(url)`
+      SELECT e.domain, r.payload FROM "ContentEntry" e JOIN "ContentRevision" r
+        ON r.id = e."publishedId" AND r."entryId" = e.id
+      WHERE e.key = 'main' AND e.status = 'PUBLISHED'
+    `;
   } catch {
     throw new Error("Published content is temporarily unavailable");
   }

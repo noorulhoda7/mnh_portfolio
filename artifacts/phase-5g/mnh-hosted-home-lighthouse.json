@@ -1,0 +1,56 @@
+[
+  {
+    "preset": "mobile",
+    "score": 82,
+    "lcp": 1429,
+    "tbt": 447,
+    "cls": 0,
+    "ttfb": 3276
+  },
+  {
+    "preset": "desktop",
+    "score": 95,
+    "lcp": 648,
+    "tbt": 47,
+    "cls": 0.001822940307328605,
+    "ttfb": 2699
+  },
+  {
+    "preset": "mobile",
+    "score": 53,
+    "lcp": 3222,
+    "tbt": 26666,
+    "cls": 0.01717801105303876,
+    "ttfb": 2781
+  },
+  {
+    "preset": "desktop",
+    "score": 95,
+    "lcp": 612,
+    "tbt": 55,
+    "cls": 0.0015867973834748851,
+    "ttfb": 2692
+  },
+  {
+    "preset": "mobile",
+    "score": 94,
+    "lcp": 1251,
+    "tbt": 44,
+    "cls": 0.00034739538816998304,
+    "ttfb": 3074,
+    "mainThread": [
+      {
+        "category": "Style & Layout",
+        "ms": 583
+      },
+      {
+        "category": "Other",
+        "ms": 277
+      },
+      {
+        "category": "Script Evaluation",
+        "ms": 277
+      }
+    ]
+  }
+]

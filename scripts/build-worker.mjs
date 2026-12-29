@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const cli = fileURLToPath(
@@ -17,3 +19,15 @@ const result = spawnSync(
 );
 if (result.error) throw result.error;
 process.exitCode = result.status ?? 1;
+
+if (result.status === 0) {
+  // OpenNext's image handler imports this binary from the Worker bundle.
+  const require = createRequire(import.meta.url);
+  const renderer = "next/dist/compiled/@vercel/og/resvg.wasm";
+  const destination = new URL(
+    "../.open-next/server-functions/default/node_modules/next/dist/compiled/@vercel/og/",
+    import.meta.url,
+  );
+  mkdirSync(destination, { recursive: true });
+  copyFileSync(require.resolve(renderer), new URL("resvg.wasm", destination));
+}

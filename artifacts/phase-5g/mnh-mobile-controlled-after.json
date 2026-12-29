@@ -1,0 +1,93 @@
+{
+  "url": "https://mnh.noorulhoda.workers.dev/",
+  "lighthouse": "13.7.0",
+  "preset": "mobile",
+  "throttling": "simulate",
+  "runs": [
+    {
+      "score": 95,
+      "fcp": 1315,
+      "lcp": 1387,
+      "si": 4307,
+      "tbt": 175,
+      "cls": 0,
+      "ttfb": 1523,
+      "benchmarkIndex": 1380.5,
+      "lcpPhases": [
+        {
+          "phase": "Time to first byte",
+          "ms": 1854
+        },
+        {
+          "phase": "Resource load delay",
+          "ms": 22
+        },
+        {
+          "phase": "Resource load duration",
+          "ms": 342
+        },
+        {
+          "phase": "Element render delay",
+          "ms": 376
+        }
+      ]
+    },
+    {
+      "score": 87,
+      "fcp": 1371,
+      "lcp": 1478,
+      "si": 5394,
+      "tbt": 373,
+      "cls": 0.015176230415165722,
+      "ttfb": 1845,
+      "benchmarkIndex": 1424.5,
+      "lcpPhases": [
+        {
+          "phase": "Time to first byte",
+          "ms": 2221
+        },
+        {
+          "phase": "Resource load delay",
+          "ms": 65
+        },
+        {
+          "phase": "Resource load duration",
+          "ms": 1730
+        },
+        {
+          "phase": "Element render delay",
+          "ms": 17
+        }
+      ]
+    },
+    {
+      "score": 87,
+      "fcp": 1002,
+      "lcp": 1302,
+      "si": 4639,
+      "tbt": 399,
+      "cls": 0.015176230415165722,
+      "ttfb": 1277,
+      "benchmarkIndex": 806.5,
+      "lcpPhases": [
+        {
+          "phase": "Time to first byte",
+          "ms": 1687
+        },
+        {
+          "phase": "Resource load delay",
+          "ms": 36
+        },
+        {
+          "phase": "Resource load duration",
+          "ms": 1776
+        },
+        {
+          "phase": "Element render delay",
+          "ms": 26
+        }
+      ]
+    }
+  ],
+  "median": 87
+}

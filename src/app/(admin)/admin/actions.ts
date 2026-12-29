@@ -3,13 +3,13 @@
 import { redirect } from "next/navigation";
 import {
   establishSession,
-  requireLocalAdminConfig,
+  requireAdminConfig,
   revokeSession,
   sameOrigin,
 } from "@/features/cms/local-auth";
 
 export async function login(fields: FormData) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin/login?error=1");
   let success = false;
   try {
@@ -21,14 +21,14 @@ export async function login(fields: FormData) {
 }
 
 export async function logout() {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin");
   await revokeSession(config, false);
   redirect("/admin/login");
 }
 
 export async function revokeAllSessions() {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin/security");
   await revokeSession(config, true);
   redirect("/admin/login");

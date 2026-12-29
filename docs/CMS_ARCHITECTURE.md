@@ -14,7 +14,7 @@ Set `CMS_PUBLISHED_CONTENT=true` before the Next.js or OpenNext build, then run 
 
 ## Identity decision
 
-The hosted recommendation is a single owner identity at a provider with MFA enforced on the owner account. Match the issuer and immutable provider subject to a locally provisioned owner record. Local PostgreSQL-backed sessions should store digest-only tokens and enforce expiry and revocation at every privileged boundary. Auth.js provides database session support, and its adapter and provider stack must be verified in Workerd before exposure. Keep authentication off public route bundles. [Auth.js edge compatibility](https://authjs.dev/guides/edge-compatibility) · [Auth.js session strategies](https://authjs.dev/concepts/session-strategies)
+Hosted staging uses Google OpenID Connect via `openid-client` and a single preprovisioned owner. It matches the issuer, immutable subject and verified email. PostgreSQL sessions store token digests and enforce expiry and revocation at privileged boundaries. The owner should enable MFA on their Google account. Verify the provider flow and session behavior in Workerd before acceptance. [Hosted staging identity](HOSTED_STAGING_SETUP.md#identity)
 
 Cloudflare supports Web Crypto primitives, but support for a primitive does not establish that a suitably expensive password hash fits the 10 ms hosted free CPU budget. Hosted credentials authentication remains an alternative only after runtime and CPU qualification. [Workers Web Crypto](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/) · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 

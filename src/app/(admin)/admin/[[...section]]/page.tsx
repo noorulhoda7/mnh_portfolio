@@ -5,7 +5,7 @@ import { editorialSections } from "@/features/cms/admin-sections";
 import {
   currentAdmin,
   requireAdmin,
-  requireLocalAdminConfig,
+  requireAdminConfig,
 } from "@/features/cms/local-auth";
 import { login, logout, revokeAllSessions } from "../actions";
 import { MediaPanel } from "../media-panel";
@@ -26,7 +26,7 @@ type Props = {
 };
 
 export default async function LocalAdminPage({ params, searchParams }: Props) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   const { section = [] } = await params;
   if (section.length === 1 && section[0] === "login") {
     if (await currentAdmin(config)) redirect("/admin");
@@ -40,29 +40,35 @@ export default async function LocalAdminPage({ params, searchParams }: Props) {
             Sign-in failed. Check your details or try again later.
           </p>
         )}
-        <form action={login}>
-          <label>
-            Email{" "}
-            <input
-              name="email"
-              type="email"
-              autoComplete="username"
-              required
-              maxLength={254}
-            />
-          </label>
-          <label>
-            Password{" "}
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              maxLength={128}
-            />
-          </label>
-          <button type="submit">Sign in</button>
-        </form>
+        {config.mode === "google" ? (
+          <form method="post" action="/api/auth/continue/google">
+            <button type="submit">Sign in with Google</button>
+          </form>
+        ) : (
+          <form action={login}>
+            <label>
+              Email{" "}
+              <input
+                name="email"
+                type="email"
+                autoComplete="username"
+                required
+                maxLength={254}
+              />
+            </label>
+            <label>
+              Password{" "}
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                maxLength={128}
+              />
+            </label>
+            <button type="submit">Sign in</button>
+          </form>
+        )}
       </section>
     );
   }

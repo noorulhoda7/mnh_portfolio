@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { withDatabase } from "./database";
-import { localAdminConfig } from "./local-auth-config";
+import { adminConfig } from "./admin-config";
 import { ownerEmail, ownerPassword, verifyPassword } from "./password";
 
 const cookieName = "mnh-admin-session";
@@ -11,17 +11,80 @@ const lifetime = 8 * 60 * 60;
 const cooldown = 15 * 60 * 1000;
 const attempts = 8;
 const credentials = z.object({ email: ownerEmail, password: ownerPassword });
-type Config = NonNullable<ReturnType<typeof localAdminConfig>>;
+type Config = NonNullable<ReturnType<typeof adminConfig>>;
 
 function tokenDigest(value: string | undefined) {
   if (!value || !/^[a-f0-9]{64}$/.test(value)) return undefined;
   return createHash("sha256").update(value).digest("hex");
 }
 
-export function requireLocalAdminConfig() {
-  const config = localAdminConfig();
+export function requireAdminConfig() {
+  const config = adminConfig();
   if (!config) notFound();
   return config;
+}
+
+export async function establishGoogleSession(
+  config: Extract<Config, { mode: "google" }>,
+  subject: string,
+  email: string,
+) {
+  const jar = await cookies();
+  const token = randomBytes(32).toString("hex");
+  const digest = tokenDigest(token)!;
+  const formerDigest = tokenDigest(jar.get("__Host-mnh-admin-session")?.value);
+  const now = new Date();
+  const allowed = await withDatabase(config.database, (db) =>
+    db.$transaction(async (tx) => {
+      const identity = await tx.account.findFirst({
+        where: {
+          provider: "https://accounts.google.com",
+          providerSubject: subject,
+          admin: { email, disabledAt: null },
+        },
+        select: { adminId: true },
+      });
+      if (!identity) return false;
+      await tx.session.deleteMany({
+        where: {
+          adminId: identity.adminId,
+          OR: [
+            { expiresAt: { lte: now } },
+            ...(formerDigest ? [{ tokenDigest: formerDigest }] : []),
+          ],
+        },
+      });
+      await tx.session.create({
+        data: {
+          adminId: identity.adminId,
+          tokenDigest: digest,
+          expiresAt: new Date(now.getTime() + lifetime * 1000),
+        },
+      });
+      await tx.auditLog.create({
+        data: {
+          adminId: identity.adminId,
+          entityType: "Auth",
+          entityId: identity.adminId,
+          action: "login.success",
+        },
+      });
+      return true;
+    }),
+  );
+  if (allowed)
+    jar.set("__Host-mnh-admin-session", token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: lifetime,
+    });
+  return allowed;
+}
+
+function sessionCookie(config: Config) {
+  return config.mode === "google" ? "__Host-mnh-admin-session" : cookieName;
 }
 
 export async function sameOrigin(config: Config) {
@@ -29,7 +92,9 @@ export async function sameOrigin(config: Config) {
 }
 
 export async function currentAdmin(config: Config) {
-  const digest = tokenDigest((await cookies()).get(cookieName)?.value);
+  const digest = tokenDigest(
+    (await cookies()).get(sessionCookie(config))?.value,
+  );
   if (!digest) return null;
   try {
     return await withDatabase(config.database, (db) =>
@@ -59,6 +124,7 @@ export async function requireAdmin(config: Config) {
 }
 
 export async function establishSession(config: Config, fields: FormData) {
+  if (config.mode !== "local") return false;
   const parsed = credentials.safeParse({
     email: fields.get("email"),
     password: fields.get("password"),
@@ -154,11 +220,11 @@ export async function revokeSession(config: Config, all: boolean) {
       });
     }),
   );
-  (await cookies()).set(cookieName, "", {
+  (await cookies()).set(sessionCookie(config), "", {
     httpOnly: true,
     sameSite: "strict",
     secure: config.secure,
-    path: "/admin",
+    path: config.mode === "google" ? "/" : "/admin",
     maxAge: 0,
   });
 }

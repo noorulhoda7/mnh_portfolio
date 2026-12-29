@@ -1,0 +1,72 @@
+[
+  {
+    "path": "/",
+    "performance": 69,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 2012,
+    "cls": 0,
+    "tbt": 1208,
+    "benchmarkIndex": 503.5
+  },
+  {
+    "path": "/projects",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 977,
+    "cls": 0,
+    "tbt": 281,
+    "benchmarkIndex": 757.5
+  },
+  {
+    "path": "/recruiter",
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 991,
+    "cls": 0,
+    "tbt": 203,
+    "benchmarkIndex": 823.5
+  },
+  {
+    "path": "/",
+    "performance": 89,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 1224,
+    "cls": 0,
+    "tbt": 298,
+    "benchmarkIndex": 928
+  },
+  {
+    "path": "/",
+    "performance": 95,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 1375,
+    "cls": 0,
+    "tbt": 100,
+    "benchmarkIndex": 1239
+  },
+  {
+    "path": "/",
+    "performance": 91,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 1329,
+    "cls": 0,
+    "tbt": 274,
+    "benchmarkIndex": 931.5
+  },
+  {
+    "path": "/",
+    "performance": 88,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "lcp": 1332,
+    "cls": 0,
+    "tbt": 308,
+    "benchmarkIndex": 1443
+  }
+]

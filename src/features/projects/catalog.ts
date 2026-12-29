@@ -66,6 +66,7 @@ const identities: readonly ProjectIdentity[] = [
     title: "Zaien",
     role: "Team Member / Collaborator",
     status: "Prototype / MVP",
+    url: "https://www.zaien.in/",
   },
   {
     slug: "vekrion-technology",

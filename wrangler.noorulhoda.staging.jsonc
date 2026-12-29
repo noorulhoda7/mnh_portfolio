@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mnh",
+  "account_id": "a9084f6d61256bbee733182f462ac8fc",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "vars": {
+    "SITE_URL": "https://mnh.noorulhoda.workers.dev",
+    "SITE_INDEXING": "false",
+    "CMS_PUBLISHED_CONTENT": "true",
+    "CMS_NEON_HTTP_READS": "true",
+  },
+}

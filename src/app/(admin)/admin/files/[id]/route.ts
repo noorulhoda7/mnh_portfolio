@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { withDatabase } from "@/features/cms/database";
-import { localAdminConfig } from "@/features/cms/local-auth-config";
+import { adminConfig } from "@/features/cms/admin-config";
 import { currentAdmin } from "@/features/cms/local-auth";
 
 const headers = {
@@ -14,7 +14,7 @@ export async function GET(
   _: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const config = localAdminConfig();
+  const config = adminConfig();
   if (!config) return new Response(null, { status: 404, headers });
   if (!(await currentAdmin(config)))
     return new Response(null, { status: 401, headers });

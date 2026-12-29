@@ -26,7 +26,9 @@
     "worker:preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
     "next": "16.5.1",
+    "openid-client": "6.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "motion": "15.0.2",

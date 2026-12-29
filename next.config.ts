@@ -25,6 +25,9 @@ const config: NextConfig = {
   // Finish metadata before streaming so an unknown or unpublished case can send 404.
   htmlLimitedBots: /.*/,
   ...(process.env.MNH_WORKER_BUILD === "1" && {
+    // OpenNext imports every traced WASM file. Keep the generated PostgreSQL
+    // compiler under src/generated and exclude unrelated package binaries.
+    outputFileTracingExcludes: { "/*": ["./node_modules/**/*.wasm"] },
     turbopack: {
       resolveAlias: {
         "@/generated/prisma/client": "./src/generated/prisma-workerd/client.ts",

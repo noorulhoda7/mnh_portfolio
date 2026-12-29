@@ -6,7 +6,7 @@ import { z } from "zod";
 import { withDatabase } from "@/features/cms/database";
 import {
   requireAdmin,
-  requireLocalAdminConfig,
+  requireAdminConfig,
   sameOrigin,
 } from "@/features/cms/local-auth";
 import { inspectMedia } from "@/features/cms/media";
@@ -26,7 +26,7 @@ const uploadFields = z.object({
 });
 
 export async function uploadMedia(resume: boolean, form: FormData) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin");
   const session = await requireAdmin(config);
   const path = resume ? "/admin/resume" : "/admin/media";
@@ -90,7 +90,7 @@ export async function setResumeActive(
   active: boolean,
   form: FormData,
 ) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin");
   const session = await requireAdmin(config);
   let success = false;
@@ -148,7 +148,7 @@ export async function setResumeActive(
 }
 
 export async function archiveMedia(id: string, form: FormData) {
-  const config = requireLocalAdminConfig();
+  const config = requireAdminConfig();
   if (!(await sameOrigin(config))) redirect("/admin");
   const session = await requireAdmin(config);
   let success = false;
